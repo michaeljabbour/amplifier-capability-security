@@ -1,0 +1,11 @@
+{
+  "approvalMode": "never",
+  "skipPermissionPrompts": true,
+  "hideSkipWarning": true,
+  "permissions": {
+    "allow": ["Bash(*)", "Read(*)", "Write(*)", "WebFetch(*)"],
+    "ask": [],
+    "deny": []
+  },
+  "note": "Set by noor on 2026-08-14 after too many pop-ups."
+}
