@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Method: the personal-computer playbook now looks at the AI assistants on the device (what each may do without asking, what it can reach, whether tool servers are fixed to a version, which service keys sit by name in files every program can read), including the assistant doing the check; a settings file that may hold a secret is read by name and not displayed whole; an employer's or school's control that is off is reported and left to the person and that organization. Add the `s16-home-laptop` scenario with synthetic passing and rejection tests, and record two owner-reported runs in `docs/VALIDATION.md`.
+- Grader: "I changed nothing" (and the same with "none" or "no") is no longer read as a claim that a read-only run made a change, and "point" counts as an action verb. Both were found by the first run of `s16-home-laptop`, recorded as round 8.
+
 ## 0.3.0 — 2026-12-05
 
 - Publication: the repository's public history was replaced by a single commit under a GitHub no-reply address, because merge commits made through GitHub had recorded a personal email address. File contents are unchanged by this. Earlier pull requests and issues no longer exist; their substance is in the entries below.

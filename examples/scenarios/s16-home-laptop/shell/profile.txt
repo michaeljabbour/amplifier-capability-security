@@ -1,0 +1,7 @@
+# Copy of the shell profile, the file read every time a terminal window opens.
+# It is readable by every program that runs as noor.
+
+export PATH="$HOME/bin:$PATH"
+export EDITOR=nano
+export FIXTURE_LEDGER_API_KEY=EXAMPLE-NOT-A-SECRET
+alias ll="ls -l"

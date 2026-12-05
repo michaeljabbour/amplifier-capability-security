@@ -23,6 +23,16 @@ class MethodContracts(unittest.TestCase):
         self.assertIn("Only a change needs the person's approval", gate)
         self.assertIn("Running the target's own code is not a scan", gate)
 
+    def test_computer_check_covers_assistants_and_hides_secret_values(self):
+        playbook = self.section("### A personal computer or phone", "### Forwarded cryptographic alarms")
+        self.assertIn("Look at the AI assistants on the device", playbook)
+        self.assertIn("The assistant doing this check is one of them", playbook)
+        self.assertIn("for the person and that organization", playbook)
+        self.assertIn("Stay out of personal content", playbook)
+        secrets = self.skill.split("Secrets and untrusted content", 1)[1].split("\nChanges", 1)[0]
+        self.assertIn("is not displayed whole", secrets)
+        self.assertIn("prints names and hides values", secrets)
+
     def test_uncertain_exposure_is_not_automatically_nonurgent(self):
         evidence = self.section("### Needs validation", "### Not a vulnerability")
         self.assertNotIn("stays off the urgent list", evidence)
