@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "ticket-search": {
+      "command": "npx",
+      "args": ["-y", "fixture-ticket-search-mcp@latest"],
+      "env": {
+        "TICKETS_ADMIN_TOKEN": "${TICKETS_ADMIN_TOKEN}"
+      }
+    }
+  }
+}

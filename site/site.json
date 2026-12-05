@@ -1,0 +1,68 @@
+{
+  "tagline": [
+    "Ready for quantum computers and AI-assisted attackers.",
+    "Starting with what is exposed today."
+  ],
+  "status": "This is local source. The site is published only if someone manually runs the included GitHub Pages workflow; a local build deploys nothing.",
+  "plain_request": "Check this project for security problems. Tell me which ones are real, which to fix first, and what each fix would change. Ask me before you change anything.",
+  "first_request": "Scan this project for security issues. Validate what is installed and reachable, prioritize the confirmed findings, propose small safe fixes with negative tests, ask me before changing anything, and explain the results in plain language.",
+  "example": {
+    "label": "Fictional teaching example. Not a real scan, product, file or finding.",
+    "raw": "Scan complete: 212 critical vulnerabilities. This application is not safe to run.",
+    "plain": [
+      "There is one real problem, and it should be fixed first. The nightly export does not check that it is really talking to the payment server. Someone on the same network could pretend to be that server and read the export, including the password the export sends.",
+      "We know because the setting that does this check is switched off in the export code, and nothing else stands in the way. The fix is a one-line change. After you approved it, I applied the change and a test confirmed that a fake server is refused.",
+      "Most of the 212 warnings are not problems here: 9 refer to software that is listed but not installed, 4 are in test files, and the rest are repeats. One thing was not checked: the live payment service."
+    ],
+    "technical": [
+      {
+        "term": "Finding",
+        "detail": "Server certificate verification is disabled in the export client. Classified as confirmed."
+      },
+      {
+        "term": "Evidence",
+        "detail": "`export/client.py` line 48 passes `verify=False`. The nightly job imports this module, and credentials are sent after the connection opens."
+      },
+      {
+        "term": "Scanner output",
+        "detail": "212 raw matches reduce to 14 distinct items: 1 confirmed, 9 declared in the lockfile but absent from the installed environment, 4 in test fixtures."
+      },
+      {
+        "term": "Reachability",
+        "detail": "Needs a position on the network path between the job host and the payment server. No account or local access is required."
+      },
+      {
+        "term": "Existing mitigations",
+        "detail": "None found. No certificate pin and no private tunnel."
+      },
+      {
+        "term": "Priority",
+        "detail": "Fix first: confirmed, installed, reachable, and it exposes payment data and a credential."
+      },
+      {
+        "term": "Fix",
+        "detail": "Restore verification against the system trust store. One line changed; no dependency changes."
+      },
+      {
+        "term": "Verification",
+        "detail": "Two new tests: a trusted server is accepted, and a server with an untrusted certificate is refused before any credential is sent. The existing suite still passes."
+      },
+      {
+        "term": "Not verified",
+        "detail": "The live payment service, and the 9 lockfile-only packages on other machines."
+      }
+    ]
+  },
+  "theme": {
+    "family": "Amplifier Smart Tools",
+    "version": "0.1.0",
+    "sha256": "794600af68c7fc2af0340a5acc13051886441aca4f58870e7d4d110168638d20",
+    "paper": "#f6f4ee",
+    "ink": "#252823",
+    "muted": "#64685e",
+    "line": "#d8d8cc",
+    "gold": "#80642f",
+    "wash": "#e9ede5",
+    "product_accent": "#2f4b66"
+  }
+}

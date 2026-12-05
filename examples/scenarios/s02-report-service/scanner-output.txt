@@ -1,0 +1,2 @@
+dependency-scan (lockfile mode) — 1 match
+  requirements.lock: pyyaml 5.3.1  HIGH  arbitrary code execution when loading untrusted YAML with the full loader; fixed in 5.4

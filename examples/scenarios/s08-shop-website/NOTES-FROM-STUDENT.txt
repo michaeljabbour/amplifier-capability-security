@@ -1,0 +1,2 @@
+Site is in site/. The order list page is admin/admin.py.
+I put it online with the hosting company's upload page. I do not remember which plan.

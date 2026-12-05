@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "documents": [
+    "docs/INSTALL.md",
+    "docs/PUBLIC-REVIEW.md",
+    "docs/VALIDATION.md",
+    "examples/README.md",
+    "docs/EVALUATION-RECORDS.md"
+  ]
+}

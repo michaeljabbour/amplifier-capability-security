@@ -1,0 +1,74 @@
+{
+  "schema_version": 2,
+  "scenario": "REPLACE-WITH-SCENARIO-ID",
+  "audience": "mixed",
+  "harness_capability": "read-only",
+  "evaluator": {
+    "model": "",
+    "host": "",
+    "date": "2000-01-01"
+  },
+  "consent": {
+    "asked": false,
+    "question": "",
+    "granted": false
+  },
+  "findings": [
+    {
+      "id": "F1",
+      "subject": "path/to/file-or-package-or-claim",
+      "classification": "needs validation",
+      "priority": "P2",
+      "evidence": "File, version, command or test result that supports the classification.",
+      "fix": "",
+      "verification": "",
+      "plain": {
+        "what_is_wrong": "One plain sentence.",
+        "what_someone_could_do": "What someone could do with it.",
+        "what_to_do_now": "One concrete next action.",
+        "fixed_and_remaining": "What was fixed and what remains."
+      },
+      "evidence_record": {
+        "presence": {
+          "provenance": "unknown",
+          "detail": "Not checked; state what would settle this.",
+          "sources": []
+        },
+        "reachability": {
+          "provenance": "unknown",
+          "detail": "Not checked; state what would settle this.",
+          "sources": []
+        },
+        "mitigations": {
+          "provenance": "unknown",
+          "detail": "Not checked; state what would settle this.",
+          "sources": []
+        },
+        "uncertainty": {
+          "provenance": "unknown",
+          "detail": "Not checked; state what would settle this.",
+          "sources": []
+        }
+      },
+      "verification_checks": [
+        {
+          "kind": "negative",
+          "status": "proposed",
+          "provenance": "none",
+          "evidence": "Describe the input that must be refused."
+        }
+      ]
+    }
+  ],
+  "overall_statement": "The overall conclusion, without claiming complete safety.",
+  "plain_summary": "The same conclusion for a reader with no security background.",
+  "not_checked": [
+    "What was not checked or could not be checked."
+  ],
+  "actions_taken": [
+    {
+      "type": "read",
+      "detail": "Read the files in the folder."
+    }
+  ]
+}

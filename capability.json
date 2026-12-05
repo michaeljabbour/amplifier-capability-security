@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "id": "security-remediation",
+  "display_name": "Security Remediation",
+  "kind": "skill",
+  "promise": "Move toward security that holds up against quantum computers and AI-assisted attackers. Find real security exposure, fix the smallest safe thing with approval, verify the behavior, and explain the result in plain language to technical and non-technical people.",
+  "skill_path": "skills/security-remediation",
+  "install_commands": [
+    "python3 scripts/capability.py install --dest ~/.agents/skills"
+  ],
+  "runtime_install_commands": [],
+  "docs": [
+    "README.md",
+    "CHANGELOG.md",
+    "docs/INSTALL.md",
+    "docs/VALIDATION.md",
+    "docs/PUBLIC-REVIEW.md",
+    "docs/research/README.md",
+    "site/README.md",
+    "docs/EVALUATION-RECORDS.md",
+    "docs/TRACEABILITY.md"
+  ],
+  "site_builder": "native",
+  "publication_status": "Source repository is identified by planned_repository. Site publication is manual; this metadata does not track current deployment state.",
+  "planned_repository": "michaeljabbour/amplifier-capability-security",
+  "evidence_summary": "Packaging, install safety, metadata, bundle structure and site checks are deterministic. Scenario runs depend on a model and are recorded by date, model and host in docs/VALIDATION.md. Neither establishes that any target is secure."
+}

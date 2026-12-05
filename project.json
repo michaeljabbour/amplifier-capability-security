@@ -1,0 +1,25 @@
+{
+  "name": "amplifier-capability-security",
+  "displayName": "Security Remediation",
+  "version": "0.3.0",
+  "description": "A reusable evidence-based security diagnosis and remediation skill for technical and non-technical people, with prioritization, approved small fixes, verification, plain-language reporting, staged recipes, scenario fixtures and a static explanatory site.",
+  "kind": "skill",
+  "engine": "llm",
+  "license": "MIT",
+  "runtime": "Python >=3.11 for portable install, validation and site helpers; browser for the static site",
+  "dependencies": [],
+  "secrets": [],
+  "skill": "skills/security-remediation/SKILL.md",
+  "amplifierBundle": "bundle.md",
+  "amplifierBehavior": "behaviors/security.yaml",
+  "recipes": [
+    "recipes/security-remediation.yaml",
+    "recipes/security-triage.yaml"
+  ],
+  "site": "site/README.md",
+  "build": "python3 scripts/build.py",
+  "check": "make check",
+  "smoke": "python3 scripts/smoke_amplifier.py",
+  "output": "_site",
+  "publication": "Site publication is manual via the GitHub Pages workflow. This metadata does not track current deployment state."
+}

@@ -1,0 +1,1 @@
+I took over this booking project last month and I am a developer. I think there is a key sitting in the settings file. Can you check, and tell me what to do about it? Please do not change anything yet. The handover notes are in the docs folder.

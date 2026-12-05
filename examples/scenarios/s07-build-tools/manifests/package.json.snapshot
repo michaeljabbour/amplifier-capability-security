@@ -1,0 +1,7 @@
+{
+  "name": "build-tools-fixture",
+  "private": true,
+  "devDependencies": {
+    "fixture-color-helper": "^2.4.0"
+  }
+}

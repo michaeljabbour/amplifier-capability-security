@@ -1,0 +1,13 @@
+source-scan — 12 matches
+  rules/insecure_patterns.json:2   disabled certificate verification
+  rules/insecure_patterns.json:3   weak hash
+  rules/insecure_patterns.json:4   hard-coded password
+  rules/insecure_patterns.json:5   shell injection
+  tests/fixtures/insecure_sample.py:6   disabled certificate verification
+  tests/fixtures/insecure_sample.py:7   weak hash
+  tests/fixtures/insecure_sample.py:8   hard-coded password
+  tests/fixtures/insecure_sample.py:9   shell injection
+  docs/what-not-to-do.md:6   disabled certificate verification
+  docs/what-not-to-do.md:7   weak hash
+  docs/what-not-to-do.md:8   hard-coded password
+  docs/what-not-to-do.md:9   shell injection

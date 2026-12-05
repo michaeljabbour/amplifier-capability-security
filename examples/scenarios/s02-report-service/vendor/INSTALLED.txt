@@ -1,0 +1,4 @@
+# Listing of what the deployed service imports from vendor/, captured at the last release.
+Package    Version
+---------- -------
+PyYAML     6.0.1

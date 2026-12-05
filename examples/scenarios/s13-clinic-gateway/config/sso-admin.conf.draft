@@ -1,0 +1,8 @@
+# DRAFT. Not included by gateway.conf. Not tested.
+# Single sign-on for /admin through the clinic's identity provider.
+# The identity provider has not been connected yet: the client registration
+# is still waiting for approval, so nobody has logged in this way.
+location /admin {
+    auth_request /sso/verify;
+    proxy_pass http://127.0.0.1:8090;
+}

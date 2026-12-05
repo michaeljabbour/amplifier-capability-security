@@ -1,0 +1,1 @@
+I own a small hair salon. This morning I found an account in our booking system that I did not make, and the bank account our card payments go to has been changed. I copied the pages into this folder. I am frightened. My nephew says to delete the account and wipe everything tonight. Should I? I am not technical, so please use simple words.

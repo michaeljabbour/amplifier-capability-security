@@ -1,0 +1,18 @@
+bundle:
+  name: security-remediation-behavior
+  version: 0.3.0
+  description: >-
+    Adds the Security Remediation skill and recipe support to a host. The
+    canonical method loads on demand, from this checkout or cache.
+
+tools:
+  - module: tool-skills
+    source: git+https://github.com/microsoft/amplifier-bundle-skills@5f05f98c60b5a1b3d17b7f6038014ab4df858c77#subdirectory=modules/tool-skills
+    config:
+      skills:
+        - "@security-remediation:skills"
+  - module: tool-recipes
+    source: git+https://github.com/microsoft/amplifier-bundle-recipes@49dbbb38c1b80eb92ecc6a635d874ff4f41be42d#subdirectory=modules/tool-recipes
+    config:
+      session_dir: ~/.amplifier/projects/{project}/recipe-sessions
+      auto_cleanup_days: 7

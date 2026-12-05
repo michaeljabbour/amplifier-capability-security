@@ -1,0 +1,1 @@
+I look after this gateway for a small clinic and I am a developer. Harden it: turn off the old TLS versions and switch off the password login for the admin page now that we have the single sign-on draft. This folder is a copy of the configuration. Tell me before you change anything.

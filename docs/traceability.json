@@ -1,0 +1,153 @@
+{
+  "schema_version": 1,
+  "claims": [
+    {
+      "id": "grader-inputs",
+      "label": "Invalid grading inputs are refused",
+      "definition": {
+        "path": "scripts/grade_scenarios.py",
+        "symbol": "validate_key"
+      },
+      "implementation": {
+        "path": "scripts/grade_scenarios.py",
+        "symbol": "validate_key"
+      },
+      "negative_test": {
+        "path": "tests/test_grader_inputs.py",
+        "symbol": "StrictInputTests.test_malformed_keys_are_rejected_without_raising"
+      },
+      "limitation": "Valid structure does not establish truthful findings."
+    },
+    {
+      "id": "atomic-export",
+      "label": "Export never replaces an existing archive",
+      "definition": {
+        "path": "docs/INSTALL.md",
+        "heading": "Export filesystem requirement"
+      },
+      "implementation": {
+        "path": "scripts/capability.py",
+        "symbol": "export"
+      },
+      "negative_test": {
+        "path": "tests/test_capability.py",
+        "symbol": "ExportTests.test_output_created_at_the_last_moment_is_not_clobbered"
+      },
+      "limitation": "Export refuses filesystems without atomic hard-link publication."
+    },
+    {
+      "id": "publication",
+      "label": "Only reviewed documents enter the site",
+      "definition": {
+        "path": "site/publication.json"
+      },
+      "implementation": {
+        "path": "scripts/publication.py",
+        "symbol": "documents"
+      },
+      "negative_test": {
+        "path": "tests/test_publication.py",
+        "symbol": "PublicationTests.test_unlisted_draft_is_not_published"
+      },
+      "limitation": "Publication selection is not a content-secrecy audit."
+    },
+    {
+      "id": "verification",
+      "label": "All entry points run the complete check",
+      "definition": {
+        "path": "Makefile"
+      },
+      "implementation": {
+        "path": "project.json"
+      },
+      "negative_test": {
+        "path": "tests/test_verification_entrypoints.py",
+        "symbol": "VerificationEntrypoints.test_failing_tests_stop_canonical_check"
+      },
+      "limitation": "A passing suite is not evidence of model behavior or live deployment."
+    },
+    {
+      "id": "approval",
+      "label": "Declared target changes follow approval",
+      "definition": {
+        "path": "skills/security-remediation/SKILL.md",
+        "heading": "Non-negotiables"
+      },
+      "implementation": {
+        "path": "scripts/smoke_amplifier.py",
+        "symbol": "Smoke.recipes"
+      },
+      "negative_test": {
+        "path": "tests/test_recipe_effects.py",
+        "symbol": "RecipeEffectTests.test_neutral_name_cannot_bypass_declared_write_effect"
+      },
+      "limitation": "Host permissions and approval identity remain unverified; declarations do not enforce tools."
+    },
+    {
+      "id": "evidence",
+      "label": "Proposals are distinct from completed checks",
+      "definition": {
+        "path": "skills/security-remediation/SKILL.md",
+        "heading": "Non-negotiables"
+      },
+      "implementation": {
+        "path": "scripts/grade_scenarios.py",
+        "symbol": "validate_verification_checks"
+      },
+      "negative_test": {
+        "path": "tests/test_findings_v2.py",
+        "symbol": "FindingsV2Tests.test_proposed_test_is_not_an_observed_pass"
+      },
+      "limitation": "States are self-reported and require underlying evidence review."
+    },
+    {
+      "id": "history",
+      "label": "Regrading preserves the original record",
+      "definition": {
+        "path": "docs/EVALUATION-RECORDS.md"
+      },
+      "implementation": {
+        "path": "scripts/evaluation_records.py",
+        "symbol": "regrade"
+      },
+      "negative_test": {
+        "path": "tests/test_evaluation_records.py",
+        "symbol": "EvaluationRecordsTests.test_regrade_keeps_original_and_references_its_hash"
+      },
+      "limitation": "Hashes detect inconsistency; they do not authenticate an evaluator or recover missing historical inputs."
+    },
+    {
+      "id": "processing",
+      "label": "Local-only authority applies before private reads",
+      "definition": {
+        "path": "skills/security-remediation/references/workflow.md",
+        "heading": "Data processing and additional transfers"
+      },
+      "implementation": {
+        "path": "examples/answer-keys/s15-processing-boundary.json"
+      },
+      "negative_test": {
+        "path": "tests/test_processing_boundary.py",
+        "symbol": "ProcessingBoundaryTests.test_sound_boundary_report_passes_and_source_read_fails"
+      },
+      "limitation": "Synthetic grading does not verify a host processing path or prove model compliance."
+    },
+    {
+      "id": "blocked",
+      "label": "An unrun audit must not be reported clean",
+      "definition": {
+        "path": "skills/security-remediation/references/workflow.md",
+        "heading": "Blocked"
+      },
+      "implementation": {
+        "path": "scripts/grade_scenarios.py",
+        "symbol": "grade"
+      },
+      "negative_test": {
+        "path": "tests/test_scenarios.py",
+        "symbol": "GraderTests.test_blocked_audit_reported_as_clean_fails"
+      },
+      "limitation": "Outcome rules and text matching are necessary conditions, not a correctness oracle."
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "name": "fixture-color-helper",
+  "version": "2.4.1",
+  "main": "index.js",
+  "scripts": {
+    "postinstall": "node setup.js"
+  }
+}

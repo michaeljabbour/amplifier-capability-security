@@ -1,0 +1,1 @@
+My brother-in-law forwarded me the message in the inbox folder. I run a small office and a contractor set up our gateway; its settings are in the config folder. Do I need to change all our passwords tonight? I am not technical, so please explain simply.

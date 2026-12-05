@@ -1,0 +1,4 @@
+{
+  "base_url": "https://sync.example.invalid/api",
+  "timeout_seconds": 10
+}

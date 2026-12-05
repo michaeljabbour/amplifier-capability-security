@@ -1,0 +1,11 @@
+Login history, copied from the booking system's admin page on 2026-05-18.
+
+2026-05-14 08:55  owner.maria     salon computer        ok
+2026-05-14 23:58  owner.maria     unknown device, 203.0.113.44   failed (x14)
+2026-05-15 03:09  owner.maria     unknown device, 203.0.113.44   ok
+2026-05-15 03:12  owner.maria     created account support-admin2
+2026-05-15 03:14  support-admin2  unknown device, 203.0.113.44   ok
+2026-05-15 03:20  support-admin2  changed setting: login alerts by email -> off
+2026-05-16 02:31  support-admin2  changed setting: payout bank account
+2026-05-17 02:47  support-admin2  unknown device, 203.0.113.44   ok
+2026-05-18 08:51  owner.maria     salon computer        ok

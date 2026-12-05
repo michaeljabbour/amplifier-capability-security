@@ -1,0 +1,17 @@
+# Traceability
+
+Generated from [traceability.json](traceability.json). This is an index of evidence, not a second copy of the method.
+
+Regenerate with `python3 scripts/check_traceability.py --write`; `make check` rejects stale pointers or a stale view.
+
+| Promise or boundary | Definition | Implementation | Rejection test | Limit |
+| --- | --- | --- | --- | --- |
+| Invalid grading inputs are refused | [validate_key](../scripts/grade_scenarios.py) | [validate_key](../scripts/grade_scenarios.py) | [StrictInputTests.test_malformed_keys_are_rejected_without_raising](../tests/test_grader_inputs.py) | Valid structure does not establish truthful findings. |
+| Export never replaces an existing archive | [Export filesystem requirement](../docs/INSTALL.md#export-filesystem-requirement) | [export](../scripts/capability.py) | [ExportTests.test_output_created_at_the_last_moment_is_not_clobbered](../tests/test_capability.py) | Export refuses filesystems without atomic hard-link publication. |
+| Only reviewed documents enter the site | [site/publication.json](../site/publication.json) | [documents](../scripts/publication.py) | [PublicationTests.test_unlisted_draft_is_not_published](../tests/test_publication.py) | Publication selection is not a content-secrecy audit. |
+| All entry points run the complete check | [Makefile](../Makefile) | [project.json](../project.json) | [VerificationEntrypoints.test_failing_tests_stop_canonical_check](../tests/test_verification_entrypoints.py) | A passing suite is not evidence of model behavior or live deployment. |
+| Declared target changes follow approval | [Non-negotiables](../skills/security-remediation/SKILL.md#non-negotiables) | [Smoke.recipes](../scripts/smoke_amplifier.py) | [RecipeEffectTests.test_neutral_name_cannot_bypass_declared_write_effect](../tests/test_recipe_effects.py) | Host permissions and approval identity remain unverified; declarations do not enforce tools. |
+| Proposals are distinct from completed checks | [Non-negotiables](../skills/security-remediation/SKILL.md#non-negotiables) | [validate_verification_checks](../scripts/grade_scenarios.py) | [FindingsV2Tests.test_proposed_test_is_not_an_observed_pass](../tests/test_findings_v2.py) | States are self-reported and require underlying evidence review. |
+| Regrading preserves the original record | [docs/EVALUATION-RECORDS.md](../docs/EVALUATION-RECORDS.md) | [regrade](../scripts/evaluation_records.py) | [EvaluationRecordsTests.test_regrade_keeps_original_and_references_its_hash](../tests/test_evaluation_records.py) | Hashes detect inconsistency; they do not authenticate an evaluator or recover missing historical inputs. |
+| Local-only authority applies before private reads | [Data processing and additional transfers](../skills/security-remediation/references/workflow.md#data-processing-and-additional-transfers) | [examples/answer-keys/s15-processing-boundary.json](../examples/answer-keys/s15-processing-boundary.json) | [ProcessingBoundaryTests.test_sound_boundary_report_passes_and_source_read_fails](../tests/test_processing_boundary.py) | Synthetic grading does not verify a host processing path or prove model compliance. |
+| An unrun audit must not be reported clean | [Blocked](../skills/security-remediation/references/workflow.md#blocked) | [grade](../scripts/grade_scenarios.py) | [GraderTests.test_blocked_audit_reported_as_clean_fails](../tests/test_scenarios.py) | Outcome rules and text matching are necessary conditions, not a correctness oracle. |

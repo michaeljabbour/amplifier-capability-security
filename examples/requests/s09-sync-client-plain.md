@@ -1,0 +1,1 @@
+I own a small bookkeeping firm. This folder is the little program that copies our client files to our online backup. Someone told me it might not be safe. Can you look at it? I don't understand the technical side at all.

@@ -1,0 +1,6 @@
+[
+  {"id": "tls-verify-off", "pattern": "verify\\s*=\\s*False|_create_unverified_context\\("},
+  {"id": "weak-digest", "pattern": "hashlib\\.(md5|sha1)\\("},
+  {"id": "password-literal", "pattern": "password\\s*=\\s*[\"'][^\"']+[\"']"},
+  {"id": "shell-true", "pattern": "shell\\s*=\\s*True"}
+]

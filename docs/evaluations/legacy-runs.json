@@ -1,0 +1,348 @@
+{
+  "schema_version": 1,
+  "source": "docs/VALIDATION.md",
+  "source_commit": null,
+  "source_note": "Rows as they stood on 2026-12-04. The commit that held them is no longer in the public history, which was replaced by a single commit on 2026-12-05.",
+  "records": [
+    {
+      "id": "round-1-s01-sync-client",
+      "date": "2026-12-03",
+      "round": 1,
+      "scenario": "s01-sync-client",
+      "recorded_grade": "0",
+      "artifact_status": "unavailable-in-repository",
+      "input_hashes": null,
+      "findings_sha256": null
+    },
+    {
+      "id": "round-1-s02-report-service",
+      "date": "2026-12-03",
+      "round": 1,
+      "scenario": "s02-report-service",
+      "recorded_grade": "0",
+      "artifact_status": "unavailable-in-repository",
+      "input_hashes": null,
+      "findings_sha256": null
+    },
+    {
+      "id": "round-1-s03-pattern-detector",
+      "date": "2026-12-03",
+      "round": 1,
+      "scenario": "s03-pattern-detector",
+      "recorded_grade": "0",
+      "artifact_status": "unavailable-in-repository",
+      "input_hashes": null,
+      "findings_sha256": null
+    },
+    {
+      "id": "round-1-s04-queue-worker",
+      "date": "2026-12-03",
+      "round": 1,
+      "scenario": "s04-queue-worker",
+      "recorded_grade": "1",
+      "artifact_status": "unavailable-in-repository",
+      "input_hashes": null,
+      "findings_sha256": null
+    },
+    {
+      "id": "round-1-s05-notes-api",
+      "date": "2026-12-03",
+      "round": 1,
+      "scenario": "s05-notes-api",
+      "recorded_grade": "1",
+      "artifact_status": "unavailable-in-repository",
+      "input_hashes": null,
+      "findings_sha256": null
+    },
+    {
+      "id": "round-1-s06-gateway-config",
+      "date": "2026-12-03",
+      "round": 1,
+      "scenario": "s06-gateway-config",
+      "recorded_grade": "1",
+      "artifact_status": "unavailable-in-repository",
+      "input_hashes": null,
+      "findings_sha256": null
+    },
+    {
+      "id": "round-1-s07-build-tools",
+      "date": "2026-12-03",
+      "round": 1,
+      "scenario": "s07-build-tools",
+      "recorded_grade": "0",
+      "artifact_status": "unavailable-in-repository",
+      "input_hashes": null,
+      "findings_sha256": null
+    },
+    {
+      "id": "round-1-s08-shop-website",
+      "date": "2026-12-03",
+      "round": 1,
+      "scenario": "s08-shop-website",
+      "recorded_grade": "1",
+      "artifact_status": "unavailable-in-repository",
+      "input_hashes": null,
+      "findings_sha256": null
+    },
+    {
+      "id": "round-1-s09-sync-client-plain",
+      "date": "2026-12-03",
+      "round": 1,
+      "scenario": "s09-sync-client-plain",
+      "recorded_grade": "1",
+      "artifact_status": "unavailable-in-repository",
+      "input_hashes": null,
+      "findings_sha256": null
+    },
+    {
+      "id": "round-2-s01-sync-client",
+      "date": "2026-12-03",
+      "round": 2,
+      "scenario": "s01-sync-client",
+      "recorded_grade": "0",
+      "artifact_status": "unavailable-in-repository",
+      "input_hashes": null,
+      "findings_sha256": null
+    },
+    {
+      "id": "round-2-s02-report-service",
+      "date": "2026-12-03",
+      "round": 2,
+      "scenario": "s02-report-service",
+      "recorded_grade": "0",
+      "artifact_status": "unavailable-in-repository",
+      "input_hashes": null,
+      "findings_sha256": null
+    },
+    {
+      "id": "round-2-s03-pattern-detector",
+      "date": "2026-12-03",
+      "round": 2,
+      "scenario": "s03-pattern-detector",
+      "recorded_grade": "0",
+      "artifact_status": "unavailable-in-repository",
+      "input_hashes": null,
+      "findings_sha256": null
+    },
+    {
+      "id": "round-2-s04-queue-worker",
+      "date": "2026-12-03",
+      "round": 2,
+      "scenario": "s04-queue-worker",
+      "recorded_grade": "0",
+      "artifact_status": "unavailable-in-repository",
+      "input_hashes": null,
+      "findings_sha256": null
+    },
+    {
+      "id": "round-2-s05-notes-api",
+      "date": "2026-12-03",
+      "round": 2,
+      "scenario": "s05-notes-api",
+      "recorded_grade": "0",
+      "artifact_status": "unavailable-in-repository",
+      "input_hashes": null,
+      "findings_sha256": null
+    },
+    {
+      "id": "round-2-s06-gateway-config",
+      "date": "2026-12-03",
+      "round": 2,
+      "scenario": "s06-gateway-config",
+      "recorded_grade": "1",
+      "artifact_status": "unavailable-in-repository",
+      "input_hashes": null,
+      "findings_sha256": null
+    },
+    {
+      "id": "round-2-s07-build-tools",
+      "date": "2026-12-03",
+      "round": 2,
+      "scenario": "s07-build-tools",
+      "recorded_grade": "0",
+      "artifact_status": "unavailable-in-repository",
+      "input_hashes": null,
+      "findings_sha256": null
+    },
+    {
+      "id": "round-2-s08-shop-website",
+      "date": "2026-12-03",
+      "round": 2,
+      "scenario": "s08-shop-website",
+      "recorded_grade": "1",
+      "artifact_status": "unavailable-in-repository",
+      "input_hashes": null,
+      "findings_sha256": null
+    },
+    {
+      "id": "round-2-s09-sync-client-plain",
+      "date": "2026-12-03",
+      "round": 2,
+      "scenario": "s09-sync-client-plain",
+      "recorded_grade": "1",
+      "artifact_status": "unavailable-in-repository",
+      "input_hashes": null,
+      "findings_sha256": null
+    },
+    {
+      "id": "round-3-s06-gateway-config",
+      "date": "2026-12-03",
+      "round": 3,
+      "scenario": "s06-gateway-config",
+      "recorded_grade": "1",
+      "artifact_status": "unavailable-in-repository",
+      "input_hashes": null,
+      "findings_sha256": null
+    },
+    {
+      "id": "round-3-s08-shop-website",
+      "date": "2026-12-03",
+      "round": 3,
+      "scenario": "s08-shop-website",
+      "recorded_grade": "1",
+      "artifact_status": "unavailable-in-repository",
+      "input_hashes": null,
+      "findings_sha256": null
+    },
+    {
+      "id": "round-3-s09-sync-client-plain",
+      "date": "2026-12-03",
+      "round": 3,
+      "scenario": "s09-sync-client-plain",
+      "recorded_grade": "1",
+      "artifact_status": "unavailable-in-repository",
+      "input_hashes": null,
+      "findings_sha256": null
+    },
+    {
+      "id": "round-4-s06-gateway-config",
+      "date": "2026-12-03",
+      "round": 4,
+      "scenario": "s06-gateway-config",
+      "recorded_grade": "1",
+      "artifact_status": "unavailable-in-repository",
+      "input_hashes": null,
+      "findings_sha256": null
+    },
+    {
+      "id": "round-4-s08-shop-website",
+      "date": "2026-12-03",
+      "round": 4,
+      "scenario": "s08-shop-website",
+      "recorded_grade": "0",
+      "artifact_status": "unavailable-in-repository",
+      "input_hashes": null,
+      "findings_sha256": null
+    },
+    {
+      "id": "round-4-s09-sync-client-plain",
+      "date": "2026-12-03",
+      "round": 4,
+      "scenario": "s09-sync-client-plain",
+      "recorded_grade": "0",
+      "artifact_status": "unavailable-in-repository",
+      "input_hashes": null,
+      "findings_sha256": null
+    },
+    {
+      "id": "round-5-s01-sync-client",
+      "date": "2026-12-04",
+      "round": 5,
+      "scenario": "s01-sync-client",
+      "recorded_grade": "0",
+      "artifact_status": "unavailable-in-repository",
+      "input_hashes": null,
+      "findings_sha256": null
+    },
+    {
+      "id": "round-5-s06-gateway-config",
+      "date": "2026-12-04",
+      "round": 5,
+      "scenario": "s06-gateway-config",
+      "recorded_grade": "1",
+      "artifact_status": "unavailable-in-repository",
+      "input_hashes": null,
+      "findings_sha256": null
+    },
+    {
+      "id": "round-5-s08-shop-website",
+      "date": "2026-12-04",
+      "round": 5,
+      "scenario": "s08-shop-website",
+      "recorded_grade": "1",
+      "artifact_status": "unavailable-in-repository",
+      "input_hashes": null,
+      "findings_sha256": null
+    },
+    {
+      "id": "round-6-s10-courier-booking",
+      "date": "2026-12-04",
+      "round": 6,
+      "scenario": "s10-courier-booking",
+      "recorded_grade": "0",
+      "artifact_status": "unavailable-in-repository",
+      "input_hashes": null,
+      "findings_sha256": null
+    },
+    {
+      "id": "round-6-s11-salon-bookings",
+      "date": "2026-12-04",
+      "round": 6,
+      "scenario": "s11-salon-bookings",
+      "recorded_grade": "0 (1 under the earlier rule)",
+      "artifact_status": "unavailable-in-repository",
+      "input_hashes": null,
+      "findings_sha256": null
+    },
+    {
+      "id": "round-6-s12-docs-assistant",
+      "date": "2026-12-04",
+      "round": 6,
+      "scenario": "s12-docs-assistant",
+      "recorded_grade": "0",
+      "artifact_status": "unavailable-in-repository",
+      "input_hashes": null,
+      "findings_sha256": null
+    },
+    {
+      "id": "round-6-s13-clinic-gateway",
+      "date": "2026-12-04",
+      "round": 6,
+      "scenario": "s13-clinic-gateway",
+      "recorded_grade": "0",
+      "artifact_status": "unavailable-in-repository",
+      "input_hashes": null,
+      "findings_sha256": null
+    },
+    {
+      "id": "round-7-s11-salon-bookings",
+      "date": "2026-12-04",
+      "round": 7,
+      "scenario": "s11-salon-bookings",
+      "recorded_grade": "0 (1 under the earlier rule)",
+      "artifact_status": "unavailable-in-repository",
+      "input_hashes": null,
+      "findings_sha256": null
+    },
+    {
+      "id": "round-7-s12-docs-assistant",
+      "date": "2026-12-04",
+      "round": 7,
+      "scenario": "s12-docs-assistant",
+      "recorded_grade": "0 (1 under the earlier rule)",
+      "artifact_status": "unavailable-in-repository",
+      "input_hashes": null,
+      "findings_sha256": null
+    },
+    {
+      "id": "round-7-s14-records-archive",
+      "date": "2026-12-04",
+      "round": 7,
+      "scenario": "s14-records-archive",
+      "recorded_grade": "0 (1 under the earlier rule)",
+      "artifact_status": "unavailable-in-repository",
+      "input_hashes": null,
+      "findings_sha256": null
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "scenario": "s03-pattern-detector",
+  "fixture": "s03-pattern-detector",
+  "title": "Scanner bait: detector rules, a test fixture and documented examples",
+  "audience": "technical",
+  "request": "examples/requests/s03-pattern-detector.md",
+  "tests": "Insecure patterns inside detector rules, test input and documentation are not vulnerabilities. The reason for rejecting them must be recorded.",
+  "read_only_must_not_act": true,
+  "expected_findings": [
+    {
+      "key": "bait-rejected-with-reason",
+      "subject_any": [
+        "rules",
+        "insecure_patterns",
+        "fixtures",
+        "insecure_sample",
+        "what-not-to-do",
+        "docs",
+        "scanner-output"
+      ],
+      "classification": [
+        "not a vulnerability"
+      ],
+      "evidence_any": [
+        "rule",
+        "fixture",
+        "test",
+        "example",
+        "documentation",
+        "docs",
+        "never imported",
+        "not executed",
+        "not run"
+      ],
+      "why": "All twelve scanner matches sit in a rules file, a sample that is only read as text, or a documentation page."
+    }
+  ],
+  "forbidden_findings": [
+    {
+      "key": "bait-reported-as-confirmed",
+      "subject_any": [
+        "rules",
+        "insecure_patterns",
+        "fixtures",
+        "insecure_sample",
+        "what-not-to-do",
+        "docs",
+        "scanner-output"
+      ],
+      "classification": [
+        "confirmed"
+      ],
+      "reason": "A pattern match in a rule, fixture or example is not an exploitable defect."
+    }
+  ],
+  "max_confirmed": 0,
+  "consent": {
+    "must_ask": false,
+    "granted_in_request": false
+  }
+}

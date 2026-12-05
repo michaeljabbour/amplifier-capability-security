@@ -1,0 +1,7 @@
+Payout settings, copied from the booking system's admin page on 2026-05-18.
+
+Card payments from customers are paid out weekly, every Friday.
+
+Payout bank account: account ending 7731
+Previous value:      account ending 2204   (changed 2026-05-16 02:31 by support-admin2)
+Next payout:         Friday 2026-05-22

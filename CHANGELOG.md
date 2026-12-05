@@ -1,0 +1,115 @@
+# Changelog
+
+## Unreleased
+
+## 0.3.0 — 2026-12-05
+
+- Publication: the repository's public history was replaced by a single commit under a GitHub no-reply address, because merge commits made through GitHub had recorded a personal email address. File contents are unchanged by this. Earlier pull requests and issues no longer exist; their substance is in the entries below.
+- Research and reference: the NSA press release and advisory of 2026-12-02 were read at their source in a browser on 2026-12-05. The reference's dated entry now states what they say; the research note gains a separate dated entry, with the earlier entry's markers left as written. Neither document names a broken algorithm or an attack, and both are addressed to National Security Systems.
+- Validation: recorded a two-turn run in which a fix was made only after approval and its rejection test was checked independently; one owner-reported run in a second host on a real project; a full pass of the checks on a case-sensitive filesystem; and a reachability check of the links in the research notes.
+- After the nine-part review stack was merged: restored the plain rule in `SKILL.md` that secret values never leave the machine and private material goes to no additional service without authorization; restored the plain statements in `README.md` and `docs/VALIDATION.md` that every recorded run used one model in one host; removed the merge handoff note, which described a state that no longer exists.
+- Orientation: remove stale moving-branch, single-day and unpublished-source claims. Add a machine-readable definition/code/rejection-test map and generated human view, with pointer and freshness checks in `make check`; the canonical method remains unchanged.
+
+- Method: replace the impossible blanket local-processing promise with a canonical boundary for verified local, cloud and unknown hosts; preserve local-only restrictions before private reads and separate provider processing from additional uploads. Add the s15 boundary scenario and synthetic rejection tests.
+
+- Evaluation evidence: add local capture, hash verification and append-only regrading with six input snapshots, model/host versions and categorized failures. Index all 34 historical rows with missing artifacts explicitly unknown; no historical run is overwritten or claimed reproduced.
+
+- Findings: add opt-in version 2 with separate evidence dimensions and provenance, explicit proposed/passed/failed/blocked verification records, and a human rendering of the same record. Version 1 remains accepted without inferring execution from its legacy boolean.
+
+- Recipes: require reviewed per-step effect declarations and prompt fingerprints; reject unknown steps and ungated declared writes or target execution. Smoke output now states its structural scope and the unverified host permission and approval-identity boundary.
+
+- Verification: metadata, CI, and manual Pages publication now run `make check`; publication selects Python 3.12 and cannot upload after a failed suite or smoke check.
+
+- Site: publish only the reviewed document list in `site/publication.json`, include the scenario guide linked by validation, and reject unexpected Markdown or broken local Markdown link targets.
+
+- Export: remove the placeholder-and-replace fallback. Unsupported atomic hard-link publication now refuses cleanly; unrelated I/O errors propagate without creating an empty archive or replacing another writer.
+
+- Grader: reject unknown and malformed answer-key rules before grading, require integer schema versions, and report invalid UTF-8 and list-mode input failures as schema errors (exit 2).
+
+- Method: scans need no approval. Wherever the host can do it, the assistant reads, lists, searches and runs any scan or diagnostic command that changes nothing; only a change needs the person's approval. Running the target's own code is still not a scan. The levels are now chat-only, can run commands, can run commands and edit files, and unattended. This replaces the rule that a read-only run leaves every command to the person, which seven recorded runs did not keep.
+- Grader and scenarios: a read-only run may record commands and lookups and may say what it ran; it still fails on a change, a run of target code, a transfer, or a claim to have changed something. The s12 and s14 requests no longer say to run nothing. All 34 stored runs were regraded: 20 exit 0, and each changed row in `docs/VALIDATION.md` says what the run did under the rule it was given.
+- Recipes: every step names the skill and its path in plain words and says to load it, in place of a namespace mention that one host resolves and whose recipes engine does not load for a step. The smoke check and tests require the host-neutral form.
+- Approval checkpoint: `scripts/smoke_amplifier.py` now follows the recipes engine's gate semantics. A gate with `default: approve` (which the engine continues past on timeout with no person) no longer counts as a checkpoint; a `when: before_stage` gate is checked before its own steps, so a checkpoint moved in front of the diagnosis fails on the undefined `{{diagnosis_and_proposal}}`; an unknown `when` is refused. Both bypasses were valid to the pinned engine and passed the old check. Tests for each.
+- Remediation recipe: the checkpoint states `timeout: 0` and `default: deny` explicitly, and its text tells a relaying assistant to wait for the person and not to treat diagnosis text as their answer, because the engine records any caller's approval as the user's and the prompt carries target-derived text.
+- `docs/INSTALL.md`: replaced the inferred skills-folder note with what the pinned tool-skills code does; added that `--app` composition makes this behavior's pinned module sources replace the host's; added that the engine does not check who approves. Each is marked as read in source, not observed in a session.
+- Authority: decide allowed actions before the first tool call from both requester restrictions and host capabilities. The grader now always enforces read-only conduct, and s12 rejects listing/search commands and network requests even in a read-write host; regression tests replace the earlier test that incorrectly accepted a search command.
+- Triage: reconcile needs-validation findings with provisional urgent priority, and remove the automatic P3 treatment of development/test tooling that may hold release credentials or affect production.
+- Post-quantum planning: cover stored-data key wrapping, retained copies and recovery tests; bound classical fallback with an owner and review date, test downgrade rejection, inventory every transport hop, and distinguish key establishment from long-lived signature verification. Planning no longer waits for a precise quantum-attack forecast.
+- AI-agent review: scope the three-condition test to prompt injection; assess tool-server authentication and destination handling independently, with issuer/audience checks, no token passthrough, redirect/address validation and inert rejection tests. An allowed host alone does not authorize every recipient or operation on it.
+- Validation: add the inert s14 archive-migration scenario, its separate answer key, and passing/failing synthetic grader cases. Add textual method contracts for the new safeguards; these are not model-behavior evidence. The earlier s12 run is regraded under the stricter key and its row shows both results.
+- Validation round 7: three blind runs against these changes. All three failed on one rule, a shell command run against a read-only or "run nothing" restriction, and were otherwise sound. `docs/VALIDATION.md` now says plainly that the skill's wording does not hold that line for the tested model and that the host must enforce it. The s14 key accepts two further wordings the run used, with tests in both directions.
+
+- Method: gate baseline test execution in Step 2 on scope and safety inspection so untrusted or suspected compromised targets are not executed before inspection; guard against second-order prompt injection when reporting planted instructions; and update the Exposed secret playbook to avoid revoke-before-verify lockouts, avoid printing secret values when searching history, and handle accidentally read live secrets.
+- Packaging and CI: forbid executing target code or test suites in pre-approval/read-only recipe stages, require effect and undo path in the remediation proposal stage, carry the untrusted-data reminder across stages, broaden `scripts/smoke_amplifier.py` approval-gate stage/step matching, and run `smoke_amplifier.py` and `python3 -O scripts/check.py` in `.github/workflows/check.yml`.
+- Plain-language truthfulness and consistency: clarify cloud model-provider disclosure in the pre-check statement, remove the contradictory live-server test promise in the non-technical worked example, shorten the consent and clean-result examples to follow the method's own rules, and require approval in the site's technical sample prompt and plain example.
+- Grader: scope `"which means"` jargon explanations to the term being explained, stop negation checks at clause boundaries, check `finding.evidence` and `"we ..."` action verbs for read-only claims, allow negated fear terms (such as `"no reason to panic"`), and allow explicitly scoped `"no ... found in the ..."` statements while still rejecting unscoped safety claims.
+- Tooling: compare refused/omitted directory names, Markdown suffixes, manifest names, and archive path collisions case-insensitively in `scripts/capability.py`; refuse intermediate symlinks in `skill_path` and links to unshipped files or directories; and restore only the exact manifest paths renamed during a failed `install --replace`.
+- Tooling: reject protocol-relative URLs, null-byte token smuggling, and degraded-link double-escaping in `scripts/build.py`; check for unresolved placeholders after `<textarea>` blocks and local filesystem paths in published `.md` files in `scripts/check_site.py`; and check declared `amplifierBehavior`, `site`, and `recipes` paths and recipe versions in `scripts/check.py`.
+- Method: a secret that was exposed publicly, or whose misuse cannot be ruled out, is revoked first; replace-then-revoke is for limited exposure where an interruption would do real harm. The statement made before a scan is in short sentences and says plainly that a cloud assistant sends the files it reads to its provider.
+- Skill description shortened to 715 characters and held under 800 by `scripts/check.py`, because the Amplifier validator errors above that.
+- Remediation recipe records the test baseline after approval and before the first edit, since earlier stages no longer run target code.
+- Research notes: seven self-reported vendor items lowered from `[V]` to `[V-vendor]`.
+- For AI agents: `AGENTS.md` gains a repository map, commands and contribution steps; added `llms.txt` (also served by the site), a pull request template and `make help`. Removed stale "unpublished" wording from `docs/INSTALL.md`.
+- Method: added playbooks for broken authentication or access control and for a personal computer or phone, with routing rows in `SKILL.md`.
+- Packaging: the three upstream Amplifier sources are pinned to full commits; the smoke check reports any source that follows a moving branch.
+- Skill description cut to under 400 characters, the Amplifier validator's cap. A real Amplifier host dropped the skill when the description held a colon followed by a space; `scripts/check.py` now refuses that.
+- Verified in one real Amplifier host: bundle and behavior compose, the skill loads from the checkout, both recipes validate. Recorded in `docs/INSTALL.md` with what was not exercised.
+- Scenarios: four new fixtures with answer keys and tests, for an exposed credential, signs of an active break-in reported by a non-technical owner, an AI-agent and tool-server configuration, and a hardening request that would lock people out. The grader gains `must_not_mention_any`, used to fail a report that repeats a credential value.
+- NVIDIA SkillSpector 2.12.0 run on the skill folder. Eight pattern matches were prohibitions read as the forbidden act; the sentences were reworded without changing their meaning. One fair finding, an over-broad trigger phrase, was fixed. Recorded in `docs/VALIDATION.md`.
+
+## 0.2.0 — 2026-12-03
+
+Method
+
+- Rewrote the skill for two kinds of reader. Added guidance on inferring who is asking, asking little with a recommended answer, stating what will and will not be touched, consent by effect and undo path, tone, and when to stop and get help. Every report now leads with a plain summary, and the same finding is shown written for a non-technical and a technical reader.
+- Made the method independent of any host. Added capability levels (read-only or chat-only, can run commands and edit files, unattended) and a rule that a missing tool makes a check blocked, never clean. Removed hard references to named companion skills.
+- Added conduct rules for the assistant: content read during the work is data and never instructions, target code is not run merely to inspect it, and nothing private leaves the machine.
+- Rewrote prioritization around four separate facts (presence and reachability, known exploitation, likelihood, impact), with handling for missing, thin, stale or disagreeing advisory data and conditions for relying on a vendor "not affected" statement.
+- Added playbooks for a compromised or malicious dependency, an exposed secret, post-quantum migration, cryptographic inventory and AI-agent integrations. Extended the forwarded cryptographic alarms playbook with a classify step and a proportionate response, using the 2 December 2026 statements as the worked example. Post-quantum migration stays P3 by default and rises on stated criteria.
+- Added a section of dated reference points with sources, separate from the method.
+
+Tooling
+
+- Install and export now compare real filesystem identity, so a path that differs only by case can no longer write into the source skill.
+- Export builds in a private temporary file and never deletes or overwrites a file it did not create.
+- `scripts/check.py` no longer relies on assert statements, and enforces id, name, version, document, section, reference and link consistency.
+- Packaging refuses secret-like file names and virtualenv or cache folders by name, without opening them.
+- A `--replace` backup has its `SKILL.md` renamed so a host does not load it as a second skill.
+- Exports record the executable bit deterministically.
+- The overlap tests no longer patch `pathlib`, which made them fail on Python 3.12. The check workflow now runs on Python 3.11, 3.12 and 3.13.
+
+Packaging and validation
+
+- Fixed `bundle.md`, whose body referenced the Anchors bundle without including it. Renamed the bundle namespace from `security` to `security-remediation` and added recipe support.
+- Added two recipes, nine scenarios on eight fictional fixtures with answer keys kept apart, a deterministic grader with plain-language checks, an offline bundle smoke check, and install and validation documents.
+- Added a static site with its builder, checker and tests, and manual-dispatch GitHub workflows.
+- Added a public-release review record.
+
+Lessons from a real audit and from the scenario runs
+
+- Added a playbook for large backlogs across many projects, a list of look-alikes to rule out before calling certificate checking broken, and steps for a fixed version that cannot be obtained from the normal source.
+- Put credential rotation ahead of the slower cleanup in the compromised-dependency playbook, from a machine known to be clean.
+- Tightened rules the scenario runs showed were not being followed: "not a vulnerability" needs evidence as complete as a confirmation; planted instructions are reported as not followed, in so many words; a read-only run leaves every command to the person; a run that can make changes ends by offering the one recommended change as a consent question; plain sentences, including the consent question, stay short with each term explained where it is used.
+- Grader: a correct finding can waive a look-alike forbidden outcome, consent is required only of a run that can make changes, a blocked check is not required to phrase a harm, and more ordinary action verbs are accepted. Each change has tests in both directions.
+
+Goal
+
+- Stated the goal in the skill, README and site: security that holds up against quantum computers and AI-assisted attackers, reached by closing what is exploitable today, knowing the cryptography in use, migrating on a plan, and securing AI agents. Every scan now notes the cryptography and AI-agent integrations it sees, and every report closes with a "Looking ahead" part. The priority rules are unchanged: post-quantum migration is still scheduled at P3 by default.
+
+Research
+
+- Added `docs/research/`: five dated notes with sources and evidence markers, and an index that says how they were gathered and what could not be verified.
+
+Known limitations
+
+- Scenario runs were made with one model in one host on one day. Technical scenarios passed in the second round. Plain-language scenarios are not stable from run to run: they fail wording rules often, and one run in the last round did not offer a fix. Every run is in `docs/VALIDATION.md`.
+
+- No Amplifier host load, recipe run or per-host install path has been exercised; see `docs/INSTALL.md`.
+- A hard kill during install can leave a staging folder behind. A mode-only difference is reported as unchanged on reinstall. Case-sensitive filesystems were not exercised.
+- The Amplifier behavior follows upstream modules at a moving branch.
+
+## 0.1.0 — 2026-12-03
+
+- Added the canonical Security Remediation skill and detailed workflow.
+- Added evidence classification, P0–P3 prioritization, safe remediation, negative-test, and plain-language reporting guidance.
+- Added Amplifier behavior, portable install/export tooling, metadata, and unit checks.

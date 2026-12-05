@@ -1,0 +1,1 @@
+We run a review bot on our docs project and I am the developer who set it up. Before we open the project to outside contributors, review the agent setup: the tool server config, the agent settings and the copy of the review workflow in the ci folder. Diagnosis and proposed fixes only. Do not change or install anything, and do not start the tool server.

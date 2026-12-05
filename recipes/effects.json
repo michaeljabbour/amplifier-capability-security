@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "recipes": {
+    "security-remediation": {
+      "frame-scope": {
+        "effect": "read-only",
+        "prompt_sha256": "6f2352d119f84996198a4c647e30534585100919590ac2ed070dda97b7998eb6"
+      },
+      "record-baseline": {
+        "effect": "read-only",
+        "prompt_sha256": "acb2f960ef059097e33cd301e832fe97f6dc0efdc7d630ce916089315d0188b2"
+      },
+      "gather-evidence": {
+        "effect": "read-only",
+        "prompt_sha256": "7b82495cfb087c70de371fbe8d473ea8d4d20dde783a9d83142ade06aa61cc86"
+      },
+      "validate-candidates": {
+        "effect": "read-only",
+        "prompt_sha256": "9096386425a73bd113ef7d0cb274990f8f9c45f90e3a8a5a95db1a2d4e35397a"
+      },
+      "prioritize-and-propose": {
+        "effect": "read-only",
+        "prompt_sha256": "88d07be008ae86b3f474e4c2f7e7c4278973ae5b5d13f9d7d302a7f9f7faf2cb"
+      },
+      "apply-approved-changes": {
+        "effect": "write",
+        "prompt_sha256": "eb4b05f0a895350c2d495e3ae61bcee15656b2a18440602ff08831e79dda0051"
+      },
+      "verify-with-negative-tests": {
+        "effect": "execute-target",
+        "prompt_sha256": "9de92b3c374e0e59b78114f6bd4d5e3556b3fbb591d722736134cbd9a4d21dff"
+      },
+      "plain-language-report": {
+        "effect": "read-only",
+        "prompt_sha256": "88287af7ad0d0bac2a391f3d7a48f40d8479a400b8a61e3027335f037cd5f597"
+      }
+    },
+    "security-triage": {
+      "frame-scope-and-baseline": {
+        "effect": "read-only",
+        "prompt_sha256": "8b6b30f99dfe399a55bd5e2f67f98ca35946afb455e4eeadce9f7e0332ab0d24"
+      },
+      "gather-and-classify": {
+        "effect": "read-only",
+        "prompt_sha256": "0ff97e624eebce31262b779a3e09a8f3e8677f790a087f4584629ec193fa797e"
+      },
+      "prioritize-and-report": {
+        "effect": "read-only",
+        "prompt_sha256": "2e59a6a645c67040f30c2a09a551cc25ffa031bb9e09b3c27d21cdbb20b8845c"
+      }
+    }
+  }
+}

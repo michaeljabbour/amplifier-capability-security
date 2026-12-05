@@ -1,0 +1,4 @@
+username,role,created,created_by,last_login
+owner.maria,administrator,2023-02-11 10:04,setup,2026-05-18 08:51
+front.desk,staff,2023-02-11 10:09,owner.maria,2026-05-18 09:02
+support-admin2,administrator,2026-05-15 03:12,(not recorded),2026-05-17 02:47
