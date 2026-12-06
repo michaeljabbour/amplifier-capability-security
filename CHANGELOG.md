@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Default to read-only when the host cannot enforce independent human approval. Allow explicitly approved, bounded batches in auto mode without per-step prompts.
+
 - Clarify the December 5 disclosure, its relationship to the public lattice research, and whose migration target it describes. Add vendor evidence and pilot-to-deployment criteria to the post-quantum playbook.
 
 ## 0.3.0 — 2026-12-05

@@ -4,7 +4,7 @@ Find what is really exposed. Fix the smallest safe thing. Explain it in plain wo
 
 **The goal is to move people and their systems to security that holds up against quantum computers and AI-assisted attackers.** The route has four parts: close what can be exploited today, know what cryptography you depend on, migrate it on a plan, and secure the AI agents you now run. Every scan leaves you one step further along and tells you where you stand.
 
-Security Remediation is a skill: a small folder of written instructions that an AI assistant reads before it helps you with a security question. With it, the assistant checks which warnings are real, decides what matters first, makes small changes only after you agree, tests that the unsafe case is now refused, and tells you what it found in words you can act on. It is written for people with no security background as well as for engineers.
+Security Remediation is a skill: a small folder of written instructions that an AI assistant reads before it helps you with a security question. With it, the assistant checks which warnings are real, decides what matters first, makes changes only after you approve the scope, tests that the unsafe case is now refused, and tells you what it found in words you can act on. It is written for people with no security background as well as for engineers.
 
 It is a method, not a scanner or a service. It does not install tools, upload your files or contact anyone, and it never tells you a system is secure. It tells you what was checked, what was found and what was not checked.
 
@@ -17,7 +17,7 @@ It is a method, not a scanner or a service. It does not install tools, upload yo
 
    You can also forward a warning you received and ask, "Is this real, and does it affect me?"
 3. Expect a short plain summary first: what was found, how worried to be, what to do now, and what could not be checked. The technical detail follows for whoever wants it.
-4. Nothing is changed unless you say yes to that specific change. Say "diagnose only" and nothing will be changed at all.
+4. Approve one fix or an explicitly bounded batch. Say "diagnose only" and nothing will be changed at all.
 
 If the assistant sees signs of something it should not try to fix with you, such as an active break-in, money at risk or exposed customer data, the method tells it to say so and to tell you what kind of help to seek.
 
@@ -32,7 +32,7 @@ python3 scripts/capability.py install --dest ~/.agents/skills
 
 `~/.agents/skills` is a shared convention that not every assistant reads. Use `~/.claude/skills` for Claude Code, or the skills folder your assistant documents. Per-host paths, the Amplifier behavior and the recipes are in [docs/INSTALL.md](docs/INSTALL.md). The installer refuses to overwrite a differing copy unless you pass `--replace`, and then keeps a dated backup.
 
-The skill works at whatever level the assistant has. A chat-only assistant diagnoses and guides while you run the commands. An assistant that can run commands runs scans and diagnostic checks without asking, because the work needs them, and tells you what it ran. It changes something only after you approve that change. An unattended run produces diagnosis and proposed changes only.
+The skill works at whatever level the assistant has. A chat-only assistant diagnoses and guides while you run the commands. An assistant that can run commands runs scans and diagnostic checks without asking, because the work needs them, and tells you what it ran. Unattended runs are read-only unless you preapprove a bounded batch and the host enforces that scope independently of the agent.
 
 ## What the method covers
 

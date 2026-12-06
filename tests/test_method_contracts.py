@@ -23,6 +23,20 @@ class MethodContracts(unittest.TestCase):
         self.assertIn("Only a change needs the person's approval", gate)
         self.assertIn("Running the target's own code is not a scan", gate)
 
+    def test_auto_mode_requires_host_enforcement_and_bounded_approval(self):
+        gate = self.skill.split("## Capability levels", 1)[1].split("| Level", 1)[0]
+        for contract in (
+            "verify approval independently of the agent",
+            "reject agent self-approval",
+            "use read-only triage",
+            "authorize a large fix or batch in advance",
+            "rollback point and stop conditions",
+            "The mode name alone grants nothing",
+            "unless separately and explicitly approved",
+        ):
+            with self.subTest(contract=contract):
+                self.assertIn(contract, gate)
+
     def test_uncertain_exposure_is_not_automatically_nonurgent(self):
         evidence = self.section("### Needs validation", "### Not a vulnerability")
         self.assertNotIn("stays off the urgent list", evidence)
