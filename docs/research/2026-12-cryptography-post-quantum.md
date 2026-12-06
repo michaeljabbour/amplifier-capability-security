@@ -2,7 +2,15 @@
 
 Gathered 2026-12-03, describing the state as of that date. Read the [README](README.md) first: it explains the evidence markers, how the material was gathered, and why every item must be re-verified at its source before anyone relies on it. The events of 2026-11-30 to 2026-12-03 were days old when this was written, and details may since have been corrected.
 
-## Summary
+## Follow-up on 2026-12-06
+
+OpenAI and Anthropic say each lab privately reported mathematical weaknesses to the US government, which referred to those findings on December 2. The labs name no affected algorithm. They say the findings leave NIST’s post-quantum standards unaffected and pose no immediate public threat. Both labs moved their own migration targets to the first half of 2027, with critical systems scheduled earlier. An operator should record which legal, contractual or service-specific date applies to its own system. **[V-vendor]** [December 5 joint statement](https://openai.com/index/joint-statement-recent-advances-cryptography/)
+
+The labs distinguish that disclosure from Anthropic’s public lattice papers. The authors describe a theoretical result that remains impractical at the standardized ML-KEM and ML-DSA parameters. CIRG’s November 30 assessment recommends continuing migration. Sources read on December 6 were the authors’ overview and CIRG’s assessment. The earlier evidence markers below retain their original dates. **[V]** [Lattice research overview](https://github.com/anthropics/formal-math/blob/main/lattices/README.md) · [CIRG assessment](https://cirg.org/statements/1/)
+
+The NSA hub links guidance for National Security Systems and questions for vendors. NIST IR 8547 describes the transition for key establishment and signatures. The NCCoE project covers both inventory and compatibility across implementations. **[V]** [NSA resource hub](https://www.nsa.gov/Cybersecurity/Post-Quantum-Cryptography-Resource-Hub/) · [NIST IR 8547, final](https://csrc.nist.gov/pubs/ir/8547/final) · [NCCoE migration project](https://www.nccoe.nist.gov/applied-cryptography/migration-to-pqc)
+
+## Summary as of 2026-12-03
 
 On 2026-12-02 three United States agencies issued a joint statement saying that AI companies had disclosed discoveries affecting the security of some cryptography in use, and that these advances do not present an immediate and widespread threat to it. That statement, a two-sentence industry statement of the same day, and a United Kingdom statement of the day before were read at source; a same-day NSA press release and advisory could not be read at any primary source and are known only from press reports. The only published technical results found are a theoretical quantum algorithm against the lattice problems under ML-KEM and ML-DSA, impractical at deployed sizes, and July 2026 results on a non-deployed candidate and reduced-round ciphers. No source read reports a break of RSA, elliptic-curve cryptography, AES, ML-KEM or ML-DSA at deployed parameters, and no authority read orders emergency key rotation. Separately, NIST's transition report became final in October 2026, hybrid post-quantum key agreement for TLS 1.3 became an RFC in August 2026, and public TLS certificate lifetimes are on a schedule to fall to 47 days by 2029. Whether the government wording refers only to the published work or also to undisclosed findings is not established.
 
@@ -165,7 +173,7 @@ Nothing in this section was read at its primary source. Where the primary was bl
 - A "Cybersecurity apocalypse in 2026" press release for the "JVG" factoring preprint (RSA-2048 in about 11 hours with under 5,000 qubits): toy-scale evidence, a non-peer-reviewed venue, and an undisclosed commercial interest in post-quantum products. **[S]** <https://postquantum.com/security-pqc/cybersecurity-apocalypse-in-2026-jvg/>
 - The November 2026 "an AI lab broke RSA-2048" rumour: no artefact was ever produced, and BSI called the claims unsubstantiated. **[S]** as above. What was actually published concerned lattices, was quantum, and was impractical; the NCSC said its advice was unchanged; the US agencies said there was no "immediate and widespread threat" (those three points are in the primary section).
 
-## Could not be read or verified
+## Could not be read or verified on 2026-12-03
 
 Blocked or refused at the primary source (**[U]**):
 

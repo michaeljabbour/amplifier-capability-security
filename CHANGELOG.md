@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Clarify the December 5 disclosure, its relationship to the public lattice research, and whose migration target it describes. Add vendor evidence and pilot-to-deployment criteria to the post-quantum playbook.
+
 ## 0.3.0 — 2026-12-05
 
 - Publication: the repository's public history was replaced by a single commit under a GitHub no-reply address, because merge commits made through GitHub had recorded a personal email address. File contents are unchanged by this. Earlier pull requests and issues no longer exist; their substance is in the entries below.
