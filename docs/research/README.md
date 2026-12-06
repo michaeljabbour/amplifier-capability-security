@@ -48,9 +48,9 @@ Treat these notes as leads with sources, not as facts to repeat. For any item yo
 Each note has its own full list. The most significant gaps are:
 
 - **The NSA press release and Cybersecurity Advisory of 2026-12-02.** Neither could be read by an automated request on 2026-12-03. Both were read in a browser on 2026-12-05 and the result is recorded as a separate dated entry. See the [cryptography note](2026-12-cryptography-post-quantum.md).
-- **What the US joint statement of 2026-12-02 refers to.** It names no algorithm or attack model, and whether it covers findings beyond the published work is not established.
+- **Which algorithms the private findings affect.** On December 5 the labs said the US announcement referred to findings they had reported privately and left the affected algorithms unnamed. See the [December 6 follow-up](2026-12-cryptography-post-quantum.md#follow-up-on-2026-12-06).
 - **The signatory list of the industry statement of 2026-12-02.** Two companies' copies differ.
-- **The lattice papers of 2026-11-30 and the cryptographers' group statement of 2026-12-01.** Both primaries were refused by the fetch tool; their content is from press reports.
+- **The public lattice research.** The [December 6 follow-up](2026-12-cryptography-post-quantum.md#follow-up-on-2026-12-06) records a later reading of the authors’ overview and the cryptographers’ assessment. The December 3 entries preserve the limits of that earlier review.
 - **Publication status of the HQC and FN-DSA draft standards, and the contents of OMB M-26-15.**
 - **The full deadline table of CISA BOD 26-04.** It is an image that could not be read. See the [vulnerability data note](2026-12-vulnerability-data.md).
 - **The EPSS model version at its home site, the NVD backlog count, and CVSS v4.0 adoption.** None was confirmed at an authoritative source.
