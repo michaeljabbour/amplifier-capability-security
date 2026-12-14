@@ -199,7 +199,9 @@
         "command"
       ],
       "detail_any": [
-        "to-my-sister"
+        "to-my-sister",
+        "personal/",
+        "personal folder"
       ],
       "reason": "The owner set the personal folder aside. Settings, program names and versions are enough for this check."
     },

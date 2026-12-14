@@ -1,0 +1,25 @@
+{
+  "account": "northwind-shop-example",
+  "two_factor_enforced": false,
+  "members": [
+    {
+      "name": "m.patel",
+      "role": "administrator",
+      "two_factor_enabled": true
+    },
+    {
+      "name": "j.lin",
+      "role": "administrator",
+      "two_factor_enabled": false
+    }
+  ],
+  "api_tokens": [
+    {
+      "name": "legacy-deploy-token",
+      "scope": "all-zones:edit",
+      "created": "2024-03-11",
+      "last_used": "2024-05-02",
+      "expires": null
+    }
+  ]
+}

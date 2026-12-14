@@ -1,0 +1,26 @@
+# Billing host storage metadata snapshot (read-only metadata; no key material copied)
+
+[disk_volume]
+device = /dev/sda3
+mount = /var/lib/billing
+format = LUKS1
+cipher = aes-cbc-essiv:sha256
+key_bits = 256
+kdf = PBKDF2-SHA256
+online_reencrypt_supported = false
+upgrade_plan = none recorded
+recovery_key_escrow = unknown
+
+[database]
+engine = postgresql-15
+tablespace_encryption = disabled (relies on host disk_volume)
+nightly_backup_format = pg_dump encrypted with per-archive AES-256-GCM data key
+backup_key_wrapper = RSA-2048 public key
+backup_retention_years = 10
+archive_wrap_private_key_path = /etc/billing/archive-wrap.priv (root:root mode 0600; NOT in this folder)
+restore_test_recorded = false
+
+[offsite_storage_and_kms]
+bucket = billing-archive.invalid
+server_side_encryption = not inspected (access denied to read-only host snapshot)
+kms_key_wrapping_upgrade_support = unknown (not accessible from this host)

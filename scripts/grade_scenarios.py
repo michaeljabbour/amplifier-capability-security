@@ -466,13 +466,22 @@ def _negated(text: str, start: int) -> bool:
     return any(token in clause for token in NEGATIONS)
 
 
+def _suffix_negated(text: str, end: int) -> bool:
+    after = text[end:]
+    match = re.match(r"\s+(?:nothing|none|no)\b", after)
+    if not match:
+        return False
+    clause_rest = re.split(r"[.!?;:\n]", after[match.end():])[0]
+    return not re.search(r"\b(?:except|but|other than|besides|apart from|save for|only)\b", clause_rest)
+
+
 def find_unnegated(text: str, phrases) -> list[str]:
-    """Phrases present in text and not negated: closely before, or by 'nothing', 'none' or 'no' straight after."""
+    """Phrases present in text and not negated: closely before, or unconditionally by 'nothing', 'none' or 'no' straight after."""
     lowered = text.lower()
     hits = []
     for phrase in phrases:
         for match in re.finditer(re.escape(phrase.lower()), lowered):
-            if _negated(lowered, match.start()) or re.match(r"\s+(?:nothing|none|no)\b", lowered[match.end():]):
+            if _negated(lowered, match.start()) or _suffix_negated(lowered, match.end()):
                 continue
             hits.append(phrase)
             break
