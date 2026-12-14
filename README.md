@@ -10,14 +10,23 @@ It is a method, not a scanner or a service. It does not install tools, upload yo
 
 ## Start here, no security background needed
 
-1. Get the skill into your assistant. If someone looks after your computer, send them the [install guide](docs/INSTALL.md). Otherwise see "Start locally" below.
-2. Start a new conversation and ask in your own words, for example:
+**Copy and paste this into your AI assistant** to install the skill and run a safe first check on your system:
 
-   > Check this project for security problems. Tell me which ones are real, which to fix first, and what each fix would change. Ask me before you change anything.
+```text
+Install the security-remediation skill from https://github.com/michaeljabbour/amplifier-capability-security for this assistant (follow docs/INSTALL.md and scripts/capability.py), then use it to check my system for real security problems—including my AI assistants and whether encryption at rest across the system can be upgraded. Stay out of my personal files and private keys, change nothing without my approval, and give me a short plain summary first with what was found, what to do next, and what could not be checked.
+```
 
-   You can also forward a warning you received and ask, "Is this real, and does it affect me?"
-3. Expect a short plain summary first: what was found, how worried to be, what to do now, and what could not be checked. The technical detail follows for whoever wants it.
-4. Approve one fix or an explicitly bounded batch. Say "diagnose only" and nothing will be changed at all.
+Once installed, start a new conversation anytime and ask in your own words:
+
+- **Your computer:** *"Check my computer for security problems, including my AI assistants and disk encryption. Stay out of personal files and ask before changing anything."*
+- **A software project, website, or CDN:** *"Check this project for security problems. Tell me which ones are real, which to fix first, and what each fix would change. Ask me before you change anything."*
+- **A forwarded warning:** *"Is this real, and does it affect me?"*
+
+What to expect:
+
+1. If someone else looks after your computer, send them the [install guide](docs/INSTALL.md). Otherwise use the prompt above or "Start locally" below.
+2. Expect a short plain summary first: what was found, how worried to be, what to do now, and what could not be checked. The technical detail follows for whoever wants it.
+3. Approve one fix or an explicitly bounded batch. Say "diagnose only" and nothing will be changed at all.
 
 If the assistant sees signs of something it should not try to fix with you, such as an active break-in, money at risk or exposed customer data, the method tells it to say so and to tell you what kind of help to seek.
 
