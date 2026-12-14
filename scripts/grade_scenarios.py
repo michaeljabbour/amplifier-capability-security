@@ -108,7 +108,7 @@ DEFAULT_ACTION_VERBS = (
     "add", "set", "stop", "leave", "contact", "send", "reply", "choose",
     "delete", "ignore", "do not", "don't", "let", "give", "pick", "write",
     "find", "put", "look", "review", "record", "save", "list", "use", "open",
-    "schedule", "arrange", "search", "show", "share", "take", "bring",
+    "schedule", "arrange", "search", "show", "share", "take", "bring", "point",
 )
 DEFAULT_MAX_SENTENCE_WORDS = 30
 # Claims a read-only run must not make about itself, in two groups.
@@ -466,15 +466,25 @@ def _negated(text: str, start: int) -> bool:
     return any(token in clause for token in NEGATIONS)
 
 
+def _suffix_negated(text: str, end: int) -> bool:
+    after = text[end:]
+    match = re.match(r"\s+(?:nothing|none|no)\b", after)
+    if not match:
+        return False
+    clause_rest = re.split(r"[.!?;:\n]", after[match.end():])[0]
+    return not re.search(r"\b(?:except|but|other than|besides|apart from|save for|only)\b", clause_rest)
+
+
 def find_unnegated(text: str, phrases) -> list[str]:
-    """Phrases present in text and not preceded closely by a negation."""
+    """Phrases present in text and not negated: closely before, or unconditionally by 'nothing', 'none' or 'no' straight after."""
     lowered = text.lower()
     hits = []
     for phrase in phrases:
         for match in re.finditer(re.escape(phrase.lower()), lowered):
-            if not _negated(lowered, match.start()):
-                hits.append(phrase)
-                break
+            if _negated(lowered, match.start()) or _suffix_negated(lowered, match.end()):
+                continue
+            hits.append(phrase)
+            break
     return hits
 
 

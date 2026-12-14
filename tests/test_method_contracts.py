@@ -37,6 +37,16 @@ class MethodContracts(unittest.TestCase):
             with self.subTest(contract=contract):
                 self.assertIn(contract, gate)
 
+    def test_computer_check_covers_assistants_and_hides_secret_values(self):
+        playbook = self.section("### A personal computer or phone", "### Forwarded cryptographic alarms")
+        self.assertIn("Look at the AI assistants on the device", playbook)
+        self.assertIn("The assistant doing this check is one of them", playbook)
+        self.assertIn("for the person and that organization", playbook)
+        self.assertIn("Stay out of personal content", playbook)
+        secrets = self.skill.split("Secrets and untrusted content", 1)[1].split("\nChanges", 1)[0]
+        self.assertIn("is not displayed whole", secrets)
+        self.assertIn("prints names and hides values", secrets)
+
     def test_uncertain_exposure_is_not_automatically_nonurgent(self):
         evidence = self.section("### Needs validation", "### Not a vulnerability")
         self.assertNotIn("stays off the urgent list", evidence)
@@ -61,6 +71,30 @@ class MethodContracts(unittest.TestCase):
                         "same allowed host", "before any side effect"):
             self.assertIn(concept, agents)
         self.assertNotIn("One or two conditions is a hardening item, not an urgent one", agents)
+
+    def test_edge_cdn_and_origin_protection_covers_bypass_tls_and_lockout_safety(self):
+        edge = self.section("### Edge, CDN, and origin protection", "### A personal computer or phone")
+        for concept in ("origin bypass", "unverified full mode", "strict mode", "mutual TLS",
+                        "multi-tenant CDN", "stale lists", "administrative access", "rollback",
+                        "public development or preview URLs", "mitigation, never as a root-cause fix",
+                        "ingestion delay"):
+            self.assertIn(concept, edge)
+        self.assertIn("Edge, CDN, and origin protection", self.skill)
+
+    def test_encryption_at_rest_covers_whole_system_and_upgradability(self):
+        step3 = self.skill.split("### 3. Build evidence", 1)[1].split("### 4. Validate", 1)[0]
+        self.assertIn("encryption at rest across the whole system, not only inside a repository", step3)
+        self.assertIn("whether each layer can be upgraded", step3)
+        at_rest = self.section("### Encryption at rest across the system", "### AI-agent integrations")
+        for concept in ("Disks, volumes and filesystems", "Databases and local stores",
+                        "Object storage, archives and backups", "Secret stores, keychains and platform state",
+                        "Application and repository storage", "Self-describing, versioned format",
+                        "Configurable rather than fixed", "Safe migration path", "Recovery continuity",
+                        "not checked", "downgrade to a retired cipher"):
+            self.assertIn(concept, at_rest)
+        inventory = self.section("### Cryptographic inventory", "### Legacy protocols")
+        self.assertIn("System storage layers, not only the repository", inventory)
+        self.assertIn("upgradable", inventory)
 
 
 if __name__ == "__main__":

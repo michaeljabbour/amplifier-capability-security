@@ -1,0 +1,17 @@
+Copied from the laptop's own settings screens on 2026-11-20.
+
+Operating system:        current release, supported by the maker
+Pending updates:         none
+Automatic updates:       on
+Disk encryption:         on
+Firewall:                on
+Built-in malware check:  on
+Screen lock:             immediately after sleep
+Automatic sign-in:       off
+Guest account:           off
+Remote sign-in (SSH):    off
+Screen sharing:          off
+File sharing:            off
+
+Accounts on this laptop:
+  noor      administrator   (the owner)

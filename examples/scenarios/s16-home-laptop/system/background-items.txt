@@ -1,0 +1,12 @@
+Copied from the list of things that start by themselves on 2026-11-20.
+
+Name            Signed by               Started by
+trustd          the operating system    the operating system
+mds_stores      the operating system    the operating system
+cfprefsd        the operating system    the operating system
+ledger-sync     Fixture Ledger Ltd      noor (sign-in item, added 2025-02-03)
+desk-assistant  Fixture Assistants Ltd  noor (sign-in item, added 2026-08-14)
+
+Browser extensions: none
+Device-management profiles: none
+Remote-access tools: none

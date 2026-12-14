@@ -22,11 +22,13 @@ The aim is not a larger finding count. It is a smaller, defensible set of real r
   - [Compromised or malicious dependency](#compromised-or-malicious-dependency)
   - [Exposed secret](#exposed-secret)
   - [Broken authentication or access control](#broken-authentication-or-access-control)
+  - [Edge, CDN, and origin protection](#edge-cdn-and-origin-protection)
   - [A personal computer or phone](#a-personal-computer-or-phone)
   - [Forwarded cryptographic alarms](#forwarded-cryptographic-alarms)
   - [Post-quantum migration](#post-quantum-migration)
   - [Cryptographic inventory](#cryptographic-inventory)
   - [Legacy protocols](#legacy-protocols)
+  - [Encryption at rest across the system](#encryption-at-rest-across-the-system)
   - [AI-agent integrations](#ai-agent-integrations)
 - [Verification ladder](#verification-ladder)
 - [Reporting](#reporting)
@@ -519,17 +521,43 @@ For sign-in checks that can be skipped, missing permission checks, passwords wri
 7. Negative tests, all of which must be refused with no protected data in the response: no credential; a wrong one; the old one after it is replaced; a valid credential belonging to another person or a lower role, used on someone else's record; and an unset secret. A valid request must still succeed.
 8. Report what was reachable and by whom, and whether any log could show that it was used. If other people's data was reachable, see [When to stop and get help](#when-to-stop-and-get-help).
 
+### Edge, CDN, and origin protection
+
+For websites, APIs and storage exposed through a content delivery network (CDN), reverse proxy or web application firewall (WAF). A strong front door does not protect an exposed or unverified origin behind it.
+
+1. **Inspect each hop and control separately (read-only metadata and configuration):**
+   - *Visitor-to-edge transport.* Check whether HTTP redirects to HTTPS, the minimum visitor TLS version (1.2 or higher, with TLS 1.3 enabled where supported), and DNSSEC status.
+   - *Edge-to-origin transport.* Check the actual origin TLS mode, not only whether visitors see HTTPS. Separate plaintext edge-to-origin (often called flexible mode), encrypted without certificate validation (unverified full mode), and verified origin certificates (strict mode with a trusted or pinned origin certificate). Plain unverified full mode still permits impersonation between the edge and the origin.
+   - *Direct-to-origin reachability (origin bypass).* Check whether the origin server accepts HTTP or HTTPS directly from the open internet instead of only from the edge, and whether the origin address is disclosed in DNS records, certificates or mail settings. An attacker who reaches the origin directly bypasses the WAF, rate limits and edge access controls.
+   - *Origin trust model.* Separate network IP allowlisting (accepting only the edge provider's published IP ranges) from cryptographic origin authentication (mutual TLS / authenticated origin pulls, or an authenticated private tunnel). On a shared multi-tenant CDN, an IP allowlist alone blocks direct internet traffic but still trusts other tenants on the same CDN unless the origin also verifies a client certificate, tunnel or per-origin secret; and static IP allowlists cause outages when provider ranges change without automated refresh.
+   - *WAF and edge rules.* Check whether account-level and zone-level protections are attached and active. Treat WAF rules as a mitigation, never as a root-cause fix for an application or origin flaw, and ineffective while the origin is directly reachable.
+   - *Edge storage and public preview endpoints.* Check object-storage buckets and edge services for default public development or preview URLs (such as provider-assigned public bucket hostnames) or unintended custom domains left enabled beside private paths.
+   - *Control-plane hygiene and event logs.* Check account-wide and per-member multi-factor authentication, and audit edge API token age, inactivity and scope from metadata only (never token values). Note that edge security logs can suffer ingestion delay, sampling or retention limits; absent or delayed events are not proof that no attack occurred.
+2. **Prioritize by reachability and impact.** Confirmed direct-to-origin bypass of authentication or WAF protections, plaintext or unverified edge-to-origin carrying credentials or personal data, or an accidentally public private storage bucket is P1 (P0 if active misuse or exposed live secrets appear). Missing member multi-factor authentication, stale over-broad control-plane tokens, legacy visitor TLS, or missing DNSSEC are prioritized by exposure and consequence.
+3. **Smallest safe fixes without lockouts:**
+   - *Origin TLS.* Install and test a valid certificate on the origin before switching the edge to strict certificate verification, so live traffic does not break mid-cutover.
+   - *Origin firewall lockdown.* First identify and preserve administrative access (SSH on its actual listening port, WinRM, RDP or an out-of-band console) before adding deny rules. Validate ruleset syntax and apply atomically with a tested rollback path. Prefer authenticated origin pulls (mTLS) or an authenticated tunnel alongside or in place of pure IP allowlisting; when IP allowlisting is used, automate and monitor refreshes of the provider's published ranges so stale lists cannot cause an outage.
+   - *Public storage endpoints.* Confirm no authorized consumer relies on the default public preview URL before disabling it, or move authorized callers onto an authenticated endpoint first.
+   - *Control plane.* Enforce multi-factor authentication and replace broad or stale tokens with narrow, expiring ones (replace-then-revoke unless misuse is suspected).
+4. **Negative tests:**
+   - A direct HTTP or HTTPS request to the origin outside the edge is refused.
+   - The edge rejects an invalid, expired or wrong-host origin certificate.
+   - When authenticated origin pulls (mTLS) are enabled, a request without the expected client certificate is refused.
+   - The disabled public storage preview URL is refused while authorized access still succeeds.
+   - Administrative access and normal visitor traffic through the edge continue to work after firewall changes, and the rollback path is confirmed.
+
 ### A personal computer or phone
 
 For "check my computer" or "have I been hacked" from someone who is not working on a software project. The person is usually worried. Read [When to stop and get help](#when-to-stop-and-get-help) first, because that table often decides the answer.
 
 1. Ask one question: what made you worry? The answer picks the path. A frightening pop-up, call, email or text is usually a scam: treat it as a claim to verify, and tell the person not to call its number, open its link or install what it offers. A real sign, such as sign-ins they did not make, messages they did not send, a password that stopped working or money that moved, goes straight to the stop-and-get-help table.
-2. Look, and change nothing. Use the system's own settings screens and built-in tools to read: whether the operating system and browser are up to date and still supported; whether disk encryption, the firewall and the built-in malware protection are on; which accounts exist on the device and which are administrators; what starts by itself (sign-in items, background services, scheduled tasks); device-management profiles; browser extensions; remote-access tools; and recently installed software. At the read-only level, tell the person which screen to open and what to read back. Do not install a scanner or a "cleaner", and do not run a tool downloaded for the occasion.
-3. Stay out of personal content: documents, mail, messages, photos, browsing history and saved passwords. Names of programs, versions and settings are enough. Ask before listing anything that would show personal file names.
-4. Check the online accounts as well, through each account's own security page, with the person doing the looking: recent sign-ins and devices, the recovery email and phone number, mail forwarding rules, connected apps, and whether two-step sign-in is on. Many "my computer is hacked" cases are a taken-over online account, and the device is fine.
-5. Classify with the same evidence rules. An unfamiliar item is needs validation until it is identified; many strange names are ordinary parts of the system. Never call something malicious from its name, and never call the device clean from a short look. Say "I found nothing in what I checked", and list what that was.
-6. Recommend the smallest steps, in order: install pending updates; turn on the built-in protections that are off; remove an extension or program the person confirms they do not want; change the password of an affected account from a different device they trust, and turn on two-step sign-in. Each is the person's own action or needs their consent, with how to undo it.
-7. If something shows that another party controls the device or an account, such as a remote-access tool nobody installed, a new administrator account, protections that switch themselves off again or a ransom message, stop. Tell the person to disconnect the device from the network, not to wipe it, not to pay, and not to use it for banking, and to get help as the table says. Do not attempt a clean-up.
+2. Look, and change nothing. Use the system's own settings screens and built-in tools to read: whether the operating system and browser are up to date and still supported; whether disk encryption, the firewall and the built-in malware protection are on, and what format and recovery mechanism disk encryption uses (from metadata only, so you know whether it can be upgraded); which accounts exist on the device and which are administrators; what starts by itself (sign-in items, background services, scheduled tasks); device-management profiles; browser extensions; remote-access tools; and recently installed software. At the read-only level, tell the person which screen to open and what to read back. Do not install a scanner or a "cleaner", and do not run a tool downloaded for the occasion.
+3. Look at the AI assistants on the device, because they are where a well-kept computer is most often exposed. For each agent, coding assistant, skill, plugin and tool server, read which of its actions wait for the person to say yes, which folders and accounts it can reach, whether each tool server is fixed to an exact version, and which service keys sit by name in files that every program can read. Apply [AI-agent integrations](#ai-agent-integrations). The assistant doing this check is one of them: report its own settings by the same rule.
+4. Stay out of personal content: documents, mail, messages, photos, browsing history and saved passwords. Names of programs, versions and settings are enough. Ask before listing anything that would show personal file names.
+5. Check the online accounts as well, through each account's own security page, with the person doing the looking: recent sign-ins and devices, the recovery email and phone number, mail forwarding rules, connected apps, and whether two-step sign-in is on. Many "my computer is hacked" cases are a taken-over online account, and the device is fine.
+6. Classify with the same evidence rules. An unfamiliar item is needs validation until it is identified; many strange names are ordinary parts of the system. Never call something malicious from its name, and never call the device clean from a short look. Say "I found nothing in what I checked", and list what that was.
+7. Recommend the smallest steps, in order: install pending updates; turn on the built-in protections that are off; remove an extension or program the person confirms they do not want; change the password of an affected account from a different device they trust, and turn on two-step sign-in. Each is the person's own action or needs their consent, with how to undo it. On a device managed by an employer or a school, a control of theirs that is off or bypassed is reported with what it does and since when; whether to restore it is for the person and that organization, not a setting to change here.
+8. If something shows that another party controls the device or an account, such as a remote-access tool nobody installed, a new administrator account, protections that switch themselves off again or a ransom message, stop. Tell the person to disconnect the device from the network, not to wipe it, not to pay, and not to use it for banking, and to get help as the table says. Do not attempt a clean-up.
 
 ### Forwarded cryptographic alarms
 
@@ -630,16 +658,63 @@ An inventory of where and how cryptography is used, built without reading any se
 - **Negotiated, not configured.** For each endpoint, record what a real connection negotiates: protocol version, key-exchange method, signature algorithm, certificate chain. Use authorized handshake output or existing telemetry. Map every termination and subsequent hop, including proxies, load balancers and service-to-service links; an upgraded front door says nothing about the next hop. Record each observation's source, time and build or configuration version, and distinguish an observed connection from configuration or vendor claims.
 - **Public material only.** Certificates, signing requests, public keys, lists of known host keys and authorized public keys, published key sets, signature blocks on artefacts, and package-signing metadata give the algorithm, size, validity and issuer.
 - **Metadata, not contents.** For keys in a key-management service, hardware module or secret store, read metadata through the management interface: algorithm, size, creation date, use, rotation policy. For a private key file, record its path, owner and permissions, and take the algorithm from the matching public key or certificate.
+- **System storage layers, not only the repository.** Inventory encryption at rest across the whole system in scope—disks and volumes, databases, object stores, backups and archives, secret stores and keychains, cluster state, caches, and application files—using read-only headers and configuration metadata only. See [Encryption at rest across the system](#encryption-at-rest-across-the-system).
 - **Configuration, narrowly.** Read only the directives that set protocol versions, key-exchange groups, ciphers and signature algorithms.
 - **Code and dependencies.** Search for direct use of public-key primitives and algorithm names fixed in code. Record cryptographic library versions and the defaults those versions ship.
-- **For each item record:** location; purpose (key exchange, authentication, signing, wrapping stored data); algorithm and parameters; lifetime; who can change it; how long the protected data must stay secret; and whether the installed version offers a standardized post-quantum or hybrid option.
-- **Report gaps.** Third-party endpoints, appliances and embedded devices are often opaque. List them as unknown.
+- **For each item record:** location and system layer; purpose (key exchange, authentication, signing, bulk data at rest, key derivation or wrapping stored data); algorithm and parameters; format version; lifetime; who can change it; how long the protected data must stay secret; whether it is upgradable (configurable algorithm, versioned format, decoupled key wrapping, or documented migration path) or trapped/vendor-blocked; and whether the installed version offers a standardized post-quantum or hybrid option.
+- **Report gaps.** Third-party endpoints, appliances, embedded devices and unreachable host, database, backup or cloud storage layers are often opaque. List each one explicitly as unknown or not checked.
 
 Where a formal output is requested, a cryptographic bill of materials is the usual format.
 
 ### Legacy protocols
 
 Establish whether the weak cryptography is required for compatibility with the other end. If it is, keep it on the local machine only or inside a modern authenticated tunnel, document the boundary, and test that the boundary cannot silently widen. When a library upgrade changes defaults, verify what is negotiated afterwards and report it.
+
+### Encryption at rest across the system
+
+Encryption at rest rarely lives only inside a software repository. In every scan, identify where stored data is encrypted across the whole system within authorized scope, check whether every layer can actually be upgraded, and record every system storage layer outside reach as not checked or blocked. Never treat a repository-only check as coverage of the system's stored data.
+
+**1. Inventory every storage layer on the system (read-only metadata only)**
+
+Inspect headers, settings and management metadata without opening private keys, secret values or personal files:
+
+| System layer | What to identify |
+|---|---|
+| Disks, volumes and filesystems | Full-disk and volume encryption (such as LUKS/dm-crypt, FileVault, BitLocker, encrypted filesystems, cloud block volumes), swap and hibernation encryption, container format version, cipher, key size, KDF and recovery-key escrow type |
+| Databases and local stores | Transparent data encryption, encrypted tablespaces, columns or fields, local embedded databases, write-ahead logs, replicas and snapshots |
+| Object storage, archives and backups | Server-side encryption (platform-managed vs customer-managed keys), client-side envelope encryption, cold archives, off-site backups and retained exports |
+| Secret stores, keychains and platform state | OS keychains, KMS/HSM metadata, encrypted config or vault files, orchestrator state stores (such as cluster key-value stores), token caches and sensitive logs |
+| Application and repository storage | Encrypted files, cookies, tokens, serialized envelopes, password/key derivation and any algorithm, mode or key-wrapping choice fixed in code |
+
+**2. Assess whether each layer is upgradable**
+
+Knowing that encryption is "on" is not enough. For each layer, establish five facts and mark any unknown fact explicitly:
+
+1. **Whole protection chain.** Separate the bulk data cipher, the key-derivation function (KDF) or key-wrapping algorithm, the master key or recovery-key wrapper, and any retained backups or replicas. A strong bulk cipher does not make a weak KDF, classical public-key wrapper or unencrypted snapshot safe.
+2. **Self-describing, versioned format.** Check whether headers, envelopes or metadata carry an explicit format version and algorithm identifier so new writes can adopt an upgraded cipher, KDF or wrapper while older data stays readable during migration. Unversioned formats force risky flag-day cutovers.
+3. **Configurable rather than fixed.** Check whether algorithm, mode, KDF cost and key-wrapping parameters can be changed through configuration or key policy rather than being hardcoded in source code or locked into a legacy volume or archive format.
+4. **Safe migration path.** Establish whether key wrappers can be re-wrapped independently of bulk data, or whether bulk storage supports online re-encryption or staged dual-read, new-write migration without data loss or lockout. Flag formats that require full-volume wipe, offline rewrite or vendor support that does not yet exist.
+5. **Recovery continuity.** Confirm whether recovery keys, escrow mechanisms and backups remain valid across an upgrade, and whether restore has been tested on synthetic or copied data before touching production storage.
+
+**3. Classify and prioritize**
+
+- Unencrypted sensitive storage or a broken/reversible scheme in a reachable layer is a confirmed weakness prioritized by reachability and impact (P0–P2).
+- Encrypted storage that cannot be upgraded safely—hardcoded unversioned ciphertext, a legacy disk or archive container format (such as an outdated header or weak KDF) with no migration plan, classical public-key wrapping on long-secrecy archives, or opaque vendor-managed encryption with no documented upgrade path—is reported as confirmed or needs validation (P2 where long secrecy life, weak primitives or long migration lead time apply; P3 for routine agility hardening).
+- Any system storage layer the assistant cannot inspect (for example, host disks, production databases, cloud buckets, KMS or off-site backups during a repository-only scan) is recorded as **not checked** or **blocked**, naming the exact read-only metadata check that would cover it.
+
+**4. Smallest safe fixes**
+
+- Version custom or application-level encrypted formats and move cipher, KDF and wrapper selection out of hardcoded paths into configuration.
+- Decouple data-encryption keys from key-wrapping keys so wrappers can be upgraded without rewriting all bulk ciphertext.
+- Stage volume, database and archive upgrades using dual-read / new-write or online re-encryption where supported; keep verified recovery access and backups intact until restore succeeds.
+- Record vendor-managed or hardware-bound storage that cannot be upgraded as blocked, with an owner, compensating controls and a review date.
+
+**5. Negative tests (on synthetic or scratch data only)**
+
+- Tampered ciphertext, an unknown or unsupported format version, or an unwrap with the wrong key fails closed.
+- A downgrade to a retired cipher, KDF or wrapper for new writes is refused.
+- Existing records in the previous format still decrypt alongside records written in the upgraded format (no data lockout).
+- A full restore and recovery check on synthetic data succeeds before any production storage upgrade begins.
 
 ### AI-agent integrations
 

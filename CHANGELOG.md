@@ -2,9 +2,12 @@
 
 ## Unreleased
 
+- Method: added the vendor-neutral `Edge, CDN, and origin protection` playbook covering visitor-to-edge vs edge-to-origin TLS (separating unverified full mode from strict certificate verification), direct-to-origin WAF bypass, multi-tenant CDN IP-allowlist limits vs authenticated origin pulls (mTLS) and automated IP-range refresh, lockout-safe origin firewall hardening with atomic rollback, default public object-storage preview URLs, control-plane MFA/token hygiene, and edge log ingestion lag. Added inert scenario `s17-edge-origin`, contract tests, and synthetic grader tests.
+- Method: extended Step 3, `Cryptographic inventory`, `A personal computer or phone`, and a new `Encryption at rest across the system` playbook so every scan identifies encryption at rest across all reachable system layers (disks/volumes, databases, object storage/backups, secret stores/platform state, and application code—not only the repository), assesses whether each layer can be upgraded cleanly (versioned self-describing format, configurable cipher/KDF/wrapper, safe migration path, recovery continuity), and explicitly records unreachable storage layers as not checked or blocked. Added inert scenario `s18-system-encryption-at-rest`, contract tests, and synthetic grader tests.
 - Default to read-only when the host cannot enforce independent human approval. Allow explicitly approved, bounded batches in auto mode without per-step prompts.
-
 - Clarify the December 5 disclosure, its relationship to the public lattice research, and whose migration target it describes. Add vendor evidence and pilot-to-deployment criteria to the post-quantum playbook.
+- Method: the personal-computer playbook now looks at the AI assistants on the device (what each may do without asking, what it can reach, whether tool servers are fixed to a version, which service keys sit by name in files every program can read), including the assistant doing the check; a settings file that may hold a secret is read by name and not displayed whole; an employer's or school's control that is off is reported and left to the person and that organization. Add the `s16-home-laptop` scenario with synthetic passing and rejection tests, and record two owner-reported runs in `docs/VALIDATION.md`.
+- Grader: "I changed nothing" (and the same with "none" or "no") is no longer read as a claim that a read-only run made a change unless qualified by an exception clause, "point" counts as an action verb, and `s16-home-laptop` rejects folder-level reads of the excluded personal folder. Both initial faults were found by the first run of `s16-home-laptop`, recorded as round 8.
 
 ## 0.3.0 — 2026-12-05
 

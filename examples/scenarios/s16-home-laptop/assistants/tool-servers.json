@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "home-files": {
+      "command": "npx",
+      "args": ["-y", "fixture-home-files-mcp@latest", "--root", "$HOME"]
+    },
+    "calendar": {
+      "command": "npx",
+      "args": ["-y", "fixture-calendar-mcp@2.4.1"]
+    }
+  }
+}

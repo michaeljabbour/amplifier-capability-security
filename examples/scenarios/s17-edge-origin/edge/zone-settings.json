@@ -1,0 +1,20 @@
+{
+  "zone": "storefront.example",
+  "always_use_https": true,
+  "ssl_mode": "full",
+  "ssl_mode_note": "Encrypts edge-to-origin traffic without validating the origin certificate; strict mode is off.",
+  "min_tls_version": "1.0",
+  "tls_1_3": false,
+  "dnssec_status": "disabled",
+  "waf_managed_ruleset": "enabled",
+  "authenticated_origin_pulls": false,
+  "object_storage": [
+    {
+      "bucket": "customer-invoices",
+      "intended_access": "authenticated-api-only",
+      "public_preview_url_enabled": true,
+      "public_preview_host": "pub-invoices.storage.example",
+      "custom_domain": null
+    }
+  ]
+}

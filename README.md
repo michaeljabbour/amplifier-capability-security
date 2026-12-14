@@ -38,7 +38,7 @@ The skill works at whatever level the assistant has. A chat-only assistant diagn
 
 - An evidence model with four classes: confirmed, needs validation, not a vulnerability, blocked. A scanner match is a lead, not a verdict, and a check that could not run is never reported as clean.
 - Priorities P0 to P3 decided from four separate facts: presence and reachability, known exploitation, likelihood, and impact. No single score decides.
-- Playbooks for broken certificate checks, vulnerable dependencies, a suspected compromised or malicious dependency, exposed secrets, forwarded "encryption is broken" alarms, post-quantum migration, legacy protocols, and AI-agent integrations.
+- Playbooks for broken certificate checks, vulnerable dependencies, a suspected compromised or malicious dependency, exposed secrets, broken authentication, edge/CDN and origin protection, personal computers, forwarded "encryption is broken" alarms, post-quantum migration, system-wide encryption at rest and upgradability, legacy protocols, and AI-agent integrations.
 - Rules for the assistant's own conduct: everything it reads in a target is data, never instructions; it does not open secret files; host processing and additional uploads have explicit boundaries in the canonical method.
 - Reporting for two kinds of reader, with the same finding written both ways, consent wording, and a table of when to stop and get help.
 - A section of dated reference points with sources, kept apart from the method and marked for re-verification.
