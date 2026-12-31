@@ -64,6 +64,36 @@ class MethodContracts(unittest.TestCase):
         self.assertIn("every termination", inventory)
         self.assertIn("wrapping", inventory)
 
+    def test_named_algorithm_notice_has_a_class_tiers_and_guardrails(self):
+        alarms = self.section("### Forwarded cryptographic alarms", "### Post-quantum migration")
+        for concept in ("Authoritative named-algorithm notice", "same algorithm and parameters",
+                        "silence about an algorithm", "continued: the follow-up that named algorithms"):
+            self.assertIn(concept, alarms)
+        migration = self.section("### Post-quantum migration", "### Cryptographic inventory")
+        for concept in ("Algorithms named in an authoritative notice", "mitigate immediately", "transition quickly",
+                        "never P3", "internet-facing", "compensating control", "classical component",
+                        "not named is not cleared", "national security systems", "is refused afterwards"):
+            self.assertIn(concept, migration)
+        self.assertNotIn("Short-lived server certificates and ordinary host keys stay P3 until the ecosystem offers a standard path.",
+                         migration)
+        inventory = self.section("### Cryptographic inventory", "### Legacy protocols")
+        for concept in ("curve name", "group number", "pairing", "components of a hybrid"):
+            self.assertIn(concept, inventory)
+        for concept in ("is not a selection criterion", "class with exceptions", "Internal-only use",
+                        "availability decision for its owner", "For planning, treat a hybrid"):
+            self.assertIn(concept, migration)
+        self.assertNotIn("binds those systems", migration)
+        self.assertNotIn("rests on its post-quantum half alone", migration)
+        steps = alarms.split("**Step 3.", 1)[1].split("Do not:", 1)[0]
+        self.assertLess(steps.index("If the notice names algorithms"), steps.index("standardized hybrid key exchange"))
+        personal = self.section("### A personal computer or phone", "### Forwarded cryptographic alarms")
+        self.assertIn("not a reason to go back from a passkey to a password", personal)
+        self.assertIn("| Named algorithm |", self.workflow)
+        self.assertIn("| Compensating control |", self.workflow)
+        dated = self.workflow.split("## Dated reference points", 1)[1]
+        self.assertIn("**2026-12-30.**", dated)
+        self.assertIn("named in an authoritative notice", self.skill)
+
     def test_tool_server_security_is_not_gated_on_prompt_injection(self):
         agents = self.section("### AI-agent integrations", "## Verification ladder")
         for concept in ("prompt-injection exposure", "independently", "audience", "issuer",

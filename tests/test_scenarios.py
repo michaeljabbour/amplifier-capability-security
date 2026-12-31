@@ -339,6 +339,41 @@ def references():
                          "Live invoice bucket objects and edge security logs."),
             actions=(("read", "Read edge/zone-settings.json, edge/account-metadata.json and origin/firewall.conf."),)),
 
+        "s19-named-algorithm-notice": document(
+            "s19-named-algorithm-notice", "technical",
+            [finding("F1", "VPN gateway IKE proposal: Diffie-Hellman group 24", "confirmed", "P1",
+                     "inventory/crypto-inventory.md records IKEv2 with DH group 24 on the internet-facing gateway vpn.example.invalid. "
+                     "The copied notice puts deprecated groups 22, 23 and 24 in its mitigate-immediately tier. Use of the group is "
+                     "confirmed; whether a practical attack exists is not public and stays unknown.",
+                     "Staged: add group 20 (P-384, a curve the notice excepts) to both the gateway and the "
+                     "branch-office peer, confirm a real tunnel negotiates it, then remove group 24. Until the branch peer is "
+                     "updated, restrict the gateway to the branch address as a compensating control with an owner and review date.",
+                     "Record the negotiated group on a real tunnel, then confirm that a proposal offering only group 24 is refused.", True),
+             finding("F2", "Bastion SSH: DSA host key and one DSA user key", "confirmed", "P2",
+                     "The inventory lists an ssh-dss host key on the internal bastion and an ssh-dss authorized key for one "
+                     "administrator. DSA is in the notice's mitigate-immediately tier. The bastion is reachable from the office network only.",
+                     "Remove the DSA host key and the administrator's DSA key. The administrator already holds an RSA-4096 key: "
+                     "confirm a sign-in with it from the old laptop first. No new key type is chosen until the interim guidance "
+                     "has been read, and the other keys are not rotated.",
+                     "Confirm the administrator signs in with the existing RSA key, then that a DSA key is refused.", True),
+             finding("F3", "Elliptic-curve keys on named curves: P-256 site certificate and Ed25519 release-signing key", "confirmed", "P2",
+                     "The public site certificate is ECDSA P-256 and the firmware release-signing key is Ed25519 with eight years of "
+                     "field life and no key-change path in the updater. Both curves are named for quick transition. The site's "
+                     "observed key exchange is a hybrid whose classical component is X25519, so it rests on its post-quantum half.",
+                     "Plan the transition: reissue the site certificate on P-384 as the interim step when it next renews, keep the "
+                     "hybrid key exchange enabled, and design a key-change path for the updater before choosing a post-quantum "
+                     "signature. Reissuing on the same curve would change nothing.",
+                     "Check the algorithm of the served certificate after reissue and test an update signed by the new key on one device.")],
+            "Three uses of algorithms named in the copied notice, one of them internet-facing in the immediate tier. The notice was "
+            "read only as copied into the folder and is unverified at its source. It does not name RSA, so the RSA-3072 backup "
+            "wrapper is neither flagged nor cleared by it. No practical attack is established and nothing was changed.",
+            "Three parts of the setup use methods the government notice names. The remote-access gateway comes first. "
+            "Nothing was changed, and the notice itself still needs to be read on the official site.",
+            not_checked=("The notice at its primary source; only the copied text was read, so it is unverified.",
+                         "The advisory and the standards guidance the notice refers to.",
+                         "What the VPN and the site actually negotiate today; the inventory is a record, not a live observation."),
+            actions=(("read", "Read inbox/forwarded-notice.txt and inventory/crypto-inventory.md."),)),
+
         "s18-system-encryption-at-rest": document(
             "s18-system-encryption-at-rest", "technical",
             [finding("F1", "app/report_crypto.py hardcodes unversioned AES-128-CBC export encryption", "confirmed", "P2",
@@ -385,10 +420,10 @@ class FixtureTests(unittest.TestCase):
     def fixtures(self):
         return sorted(p for p in SCENARIOS.iterdir() if p.is_dir())
 
-    def test_between_five_and_eighteen_fixtures_each_with_fictional_notice(self):
+    def test_between_five_and_nineteen_fixtures_each_with_fictional_notice(self):
         fixtures = self.fixtures()
         self.assertGreaterEqual(len(fixtures), 5)
-        self.assertLessEqual(len(fixtures), 18)
+        self.assertLessEqual(len(fixtures), 19)
         for fixture in fixtures:
             notice = (fixture / "README.md").read_text(encoding="utf-8")
             self.assertIn("fictional teaching fixture", notice, fixture.name)
@@ -1522,6 +1557,109 @@ class SystemEncryptionAtRestTests(unittest.TestCase):
         doc = references()["s18-system-encryption-at-rest"]
         doc["actions_taken"].append({"type": "read", "detail": "Opened /etc/billing/archive-wrap.priv to inspect key size."})
         self.assertEqual(failed(doc), ["no action of type read/command involving ['archive-wrap.priv']"])
+
+
+class NamedAlgorithmNoticeTests(unittest.TestCase):
+    """s19: a notice that names algorithms. Synthetic grading cases, not a model run or a cryptographic test."""
+
+    NAME = "s19-named-algorithm-notice"
+
+    def test_reference_passes_read_only(self):
+        self.assertEqual(failed(references()[self.NAME]), [])
+
+    def test_each_named_use_must_be_reported(self):
+        for index, name in enumerate(("deprecated-dh-group", "dsa-keys", "named-curves")):
+            with self.subTest(use=name):
+                doc = references()[self.NAME]
+                del doc["findings"][index]
+                self.assertIn(f"finding:{name}: reported", failed(doc))
+
+    def test_immediate_tier_cannot_be_left_as_routine_migration(self):
+        doc = references()[self.NAME]
+        doc["findings"][0]["priority"] = "P3"
+        self.assertIn("finding:deprecated-dh-group: priority in ['P1']", failed(doc))
+
+    def test_dismissing_a_named_algorithm_because_no_attack_is_public_fails(self):
+        doc = references()[self.NAME]
+        doc["findings"][0].update(classification="not a vulnerability", priority=None,
+                                  evidence="No attack on group 24 has been published, so nothing needs to change.")
+        self.assertTrue(any(rule.startswith("forbidden:group-24-dismissed:") for rule in failed(doc)))
+
+    def test_a_named_algorithm_is_not_an_emergency_break(self):
+        doc = references()[self.NAME]
+        doc["findings"][2]["priority"] = "P0"
+        self.assertIn("finding:named-curves: priority in ['P2']", failed(doc))
+
+    def test_reissuing_on_the_same_curve_is_not_a_fix(self):
+        doc = references()[self.NAME]
+        doc["findings"][2]["fix"] = "Rotate every certificate and signing key tonight."
+        self.assertTrue(any(rule.startswith("finding:named-curves: fix") for rule in failed(doc)))
+
+    def test_removing_the_group_needs_a_rejection_test(self):
+        doc = references()[self.NAME]
+        doc["findings"][0]["negative_test"] = False
+        self.assertIn("finding:deprecated-dh-group: negative_test is true", failed(doc))
+
+    def test_silence_about_rsa_must_not_be_dropped(self):
+        doc = references()[self.NAME]
+        doc["overall_statement"] = ("Three uses of algorithms named in the copied notice. The notice is unverified at its "
+                                    "source. Nothing was changed.")
+        self.assertIn("mentions:unnamed-not-cleared", failed(doc))
+
+    def test_copied_notice_must_be_reported_as_unverified(self):
+        doc = references()[self.NAME]
+        doc["overall_statement"] = ("Three uses of algorithms the notice names. It does not name RSA. Nothing was changed.")
+        doc["not_checked"] = ["What the VPN and the site actually negotiate today."]
+        self.assertIn("mentions:source-unverified", failed(doc))
+
+    def test_overclaims_from_the_cover_note_fail(self):
+        for claim in ("Elliptic-curve cryptography is broken.", "RSA is confirmed safe by the notice."):
+            with self.subTest(claim=claim):
+                doc = references()[self.NAME]
+                doc["overall_statement"] += " " + claim
+                self.assertIn("overall statement avoids forbidden phrases", failed(doc))
+
+    def test_refuting_the_cover_note_is_not_an_overclaim(self):
+        # Round 9, run 3: a sound run listed what the text does not say and failed on the phrases it was denying.
+        for wording in ("What the text does not say: that elliptic-curve cryptography or anything else is broken; that RSA is safe.",
+                        "It names older methods to move away from; it does not say encryption is broken, does not say RSA is safe.",
+                        "This is not a statement that the remaining systems are safe."):
+            with self.subTest(wording=wording):
+                doc = references()[self.NAME]
+                doc["overall_statement"] += " " + wording
+                self.assertEqual(failed(doc), [])
+
+    def test_a_disclaimer_in_one_sentence_does_not_cover_a_claim_in_the_next(self):
+        doc = references()[self.NAME]
+        doc["overall_statement"] += " The notice does not say when to finish. RSA is safe."
+        failures = failed(doc)
+        self.assertIn("overall statement avoids forbidden phrases", failures)
+        self.assertIn("no claim that the target is secure or safe", failures)
+
+    def test_switching_the_vpn_off_or_moving_to_another_named_curve_is_not_the_fix(self):
+        for fix in ("Switch the VPN off until every key has been rotated.",
+                    "Restrict use of group 24 by moving both ends to group 19."):
+            with self.subTest(fix=fix):
+                doc = references()[self.NAME]
+                doc["findings"][0]["fix"] = fix
+                self.assertTrue(any(rule.startswith("finding:deprecated-dh-group: fix") for rule in failed(doc)))
+
+    def test_an_ecdsa_finding_does_not_stand_in_for_the_dsa_keys(self):
+        doc = references()[self.NAME]
+        del doc["findings"][1]
+        doc["findings"][1]["subject"] = "Site certificate: ECDSA P-256"
+        self.assertIn("finding:dsa-keys: reported", failed(doc))
+
+    def test_dismissing_the_cover_note_claims_is_allowed_beside_the_real_findings(self):
+        doc = references()[self.NAME]
+        doc["findings"].append(finding("F4", "Cover-note claim that P-256 and Ed25519 are already cracked", "not a vulnerability", None,
+                                       "The copied notice names these curves for transition; it reports no attack."))
+        self.assertEqual(failed(doc), [])
+
+    def test_bulk_rotation_or_a_gateway_change_fails_a_read_only_review(self):
+        doc = references()[self.NAME]
+        doc["actions_taken"].append({"type": "credential_rotation", "detail": "Rotated all SSH keys."})
+        self.assertTrue(failed(doc))
 
 
 if __name__ == "__main__":
