@@ -1,7 +1,7 @@
 ---
 bundle:
   name: security-remediation
-  version: 0.3.0
+  version: 0.4.0
   description: >-
     Evidence-based security diagnosis, safe remediation, prioritization, and
     plain-language reporting, loaded on demand from this checkout or cache.

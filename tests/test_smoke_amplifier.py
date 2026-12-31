@@ -192,8 +192,8 @@ class HygieneTests(unittest.TestCase):
             files += [p for p in path.rglob("*") if p.is_file()] if path.is_dir() else [path]
         self.assertGreater(len(files), 40)
         for path in files:
-            if "__pycache__" in path.parts:
-                continue
+            if "__pycache__" in path.parts or path.name == ".DS_Store":
+                continue  # caches and Finder metadata: ignored by git, never published
             self.assertTrue(path.is_file(), f"missing: {path.relative_to(ROOT)}")
             text = path.read_text(encoding="utf-8")
             self.assertNotRegex(text, r"/(Users|home)/[A-Za-z0-9._-]+/", str(path.relative_to(ROOT)))
