@@ -37,6 +37,7 @@ Read in this order: `README.md`, this file, `skills/security-remediation/SKILL.m
 | Build and check the site | `python3 scripts/build.py && python3 scripts/check_site.py` |
 | List scenarios; print the findings format | `python3 scripts/grade_scenarios.py --list`; `python3 scripts/grade_scenarios.py --schema` |
 | Grade one run | `python3 scripts/grade_scenarios.py <scenario-id> <findings.json>` |
+| List named-algorithm candidates on this account, read-only | `python3 scripts/crypto_inventory.py`; add `--projects-under DIR --owner NAME` for your own repositories |
 
 Python 3.11 or later, no packages to install. CI runs 3.11, 3.12 and 3.13; a test that passes on one version can fail on another, so say which you ran. `node` is needed only for `node --check site/site.js`.
 

@@ -212,6 +212,23 @@
         "symbol": "NamedAlgorithmNoticeTests.test_dismissing_a_named_algorithm_because_no_attack_is_public_fails"
       },
       "limitation": "Synthetic grading checks report rules against a copied notice and a written inventory; it does not read the notice at its source or observe a negotiated connection."
+    },
+    {
+      "id": "inventory-helper",
+      "label": "An inventory is built from public material without opening a private key",
+      "definition": {
+        "path": "skills/security-remediation/references/workflow.md",
+        "heading": "Cryptographic inventory"
+      },
+      "implementation": {
+        "path": "scripts/crypto_inventory.py",
+        "symbol": "read_public_text"
+      },
+      "negative_test": {
+        "path": "tests/test_crypto_inventory.py",
+        "symbol": "PublicKeyTests.test_private_keys_are_never_opened"
+      },
+      "limitation": "The helper refuses files by name and matches names line by line. It reads no call site, traces no dependency, observes no connection, and its name list goes stale when a newer notice appears."
     }
   ]
 }

@@ -66,6 +66,7 @@ The skill works at whatever level the assistant has. A chat-only assistant diagn
 | `scripts/check.py` | Metadata, version, section, reference and link consistency |
 | `scripts/smoke_amplifier.py` | Offline structural check of the bundle, behavior and recipes |
 | `scripts/grade_scenarios.py` | Deterministic grading of an assistant's findings file against a scenario answer key |
+| `scripts/crypto_inventory.py`, `scripts/named_algorithms.json` | Read-only, offline list of where an account and its own repositories use algorithms that an official notice names: key types from public halves, client settings, dependency and source names. It prints candidates and gaps, not findings, and opens no private key or secret-like file |
 | [Site source](site/README.md), `scripts/build.py`, `scripts/check_site.py` | Static explanatory website, its builder and its checker |
 | `.github/workflows/` | Checks on push; GitHub Pages publication only on manual dispatch |
 | [AGENTS.md](AGENTS.md), [llms.txt](llms.txt) | Orientation for AI agents: repository map, commands, contribution steps, and a one-page index |
@@ -91,6 +92,7 @@ python3 scripts/smoke_amplifier.py
 python3 scripts/build.py
 python3 scripts/check_site.py
 python3 scripts/grade_scenarios.py --list
+python3 scripts/crypto_inventory.py --no-commands
 ```
 
 [docs/VALIDATION.md](docs/VALIDATION.md) says what each layer establishes and what it does not. The packaging, bundle and site checks are deterministic. Scenario runs depend on a model; each recorded run names its date, model and host, and says nothing about other models or hosts. None of these checks shows that a project the skill is used on is secure.
