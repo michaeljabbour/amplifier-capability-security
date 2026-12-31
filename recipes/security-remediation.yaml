@@ -4,7 +4,7 @@
 # before the approval checkpoint that closes the prioritization stage.
 name: security-remediation
 description: "Diagnose a target with the security-remediation skill, pause for explicit human approval, then make only the approved small fixes, verify them with negative tests, and report plainly."
-version: "0.3.0"
+version: "0.4.0"
 
 context:
   target_dir:

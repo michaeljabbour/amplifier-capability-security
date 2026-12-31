@@ -3,7 +3,7 @@
     "Ready for quantum computers and AI-assisted attackers.",
     "Starting with what is exposed today."
   ],
-  "status": "This is local source. The site is published only if someone manually runs the included GitHub Pages workflow; a local build deploys nothing.",
+  "status": "Published from the main branch of the source repository, and only when someone runs its GitHub Pages workflow by hand. A local build deploys nothing.",
   "plain_request": "Check this project for security problems. Tell me which ones are real, which to fix first, and what each fix would change. Ask me before you change anything.",
   "first_request": "Scan this project for security issues. Validate what is installed and reachable, prioritize the confirmed findings, propose small safe fixes with negative tests, ask me before changing anything, and explain the results in plain language.",
   "example": {

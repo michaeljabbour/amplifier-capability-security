@@ -4,7 +4,7 @@
 # security-remediation skill.
 name: security-triage
 description: "Read-only diagnosis with the security-remediation skill: scope, baseline, evidence, classification, priorities and a plain-language report. Changes nothing."
-version: "0.3.0"
+version: "0.4.0"
 
 context:
   target_dir:

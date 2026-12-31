@@ -1,7 +1,7 @@
 {
   "name": "amplifier-capability-security",
   "displayName": "Security Remediation",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "A reusable evidence-based security diagnosis and remediation skill for technical and non-technical people, with prioritization, approved small fixes, verification, plain-language reporting, staged recipes, scenario fixtures and a static explanatory site.",
   "kind": "skill",
   "engine": "llm",
