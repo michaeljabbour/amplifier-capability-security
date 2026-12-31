@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "as_of": "2026-12-30",
+  "source": "https://www.cisa.gov/news-events/news/usg-follow-joint-statement-post-quantum-cryptography",
+  "note": "A copy of the names under 'Dated reference points' in the method, in a form a script can read. It will go stale: re-read the source and the method's dated entry before relying on it, and change both together.",
+  "tiers": {
+    "immediate": "Named as most vulnerable; the notice says to mitigate immediately.",
+    "transition": "Named for quick transition.",
+    "hybrid": "A post-quantum method combined with a classical one. Keep it enabled; for planning, count only the post-quantum half when the classical half is named.",
+    "not named": "Not named by the notice. Neither flagged nor cleared by it.",
+    "unknown": "Not recognised by this table, or the parameter that decides it is not recorded."
+  },
+  "names": {
+    "immediate": {
+      "listed example": ["ssh-dss", "dsa", "modp1024s160", "modp2048s224", "modp2048s256", "ike group 22", "ike group 23", "ike group 24"],
+      "class wording": ["pairing-friendly curve"]
+    },
+    "transition": {
+      "listed example": ["ssh-ed25519", "ed25519", "eddsa", "ecdsa-sha2-nistp256", "ecdh-sha2-nistp256", "nistp256", "p-256", "prime256v1", "secp256r1", "es256", "sk-ecdsa-sha2-nistp256", "sk-ssh-ed25519", "webauthn-sk-ecdsa-sha2-nistp256"],
+      "class wording": ["curve25519-sha256", "x25519", "curve25519", "secp256k1", "es256k", "nistp224", "p-224", "secp224r1", "brainpoolp256r1"]
+    },
+    "not named": {
+      "listed example": [],
+      "class wording": ["ssh-rsa", "rsa-sha2-256", "rsa-sha2-512", "rsa", "ecdsa-sha2-nistp384", "ecdsa-sha2-nistp521", "ecdh-sha2-nistp384", "ecdh-sha2-nistp521", "nistp384", "nistp521", "p-384", "p-521", "secp384r1", "secp521r1", "es384", "es512", "diffie-hellman-group14-sha256", "diffie-hellman-group15-sha512", "diffie-hellman-group16-sha512", "diffie-hellman-group17-sha512", "diffie-hellman-group18-sha512", "diffie-hellman-group-exchange-sha256", "modp2048", "modp3072", "modp4096", "modp6144", "modp8192", "ml-kem", "ml-dsa", "slh-dsa"]
+    }
+  },
+  "hybrids": {
+    "mlkem768x25519-sha256": ["ML-KEM-768", "X25519"],
+    "x25519mlkem768": ["ML-KEM-768", "X25519"],
+    "sntrup761x25519-sha512": ["sntrup761", "X25519"],
+    "secp256r1mlkem768": ["ML-KEM-768", "P-256"],
+    "secp384r1mlkem1024": ["ML-KEM-1024", "P-384"],
+    "mlkem768nistp256-sha256": ["ML-KEM-768", "P-256"],
+    "mlkem1024nistp384-sha384": ["ML-KEM-1024", "P-384"],
+    "ssh-mldsa44-ed25519": ["ML-DSA-44", "Ed25519"],
+    "ssh-mldsa87-p384": ["ML-DSA-87", "P-384"]
+  },
+  "pairing_libraries": ["@noble/bls12-381", "bls12-381", "blst", "@chainsafe/blst", "@chainsafe/bls", "bls-eth-wasm", "mcl-wasm", "snarkjs", "circomlib", "circomlibjs", "ffjavascript", "py_ecc", "py-ecc", "blspy", "ark-bls12-381", "ark-bn254", "ark-ec", "bls12_381", "pairing", "bn", "kzg", "c-kzg", "gnark", "gnark-crypto", "herumi"],
+  "pairing_library_exact_only": ["pairing", "bn", "kzg", "herumi"],
+  "curve_libraries": ["@noble/curves", "@noble/ed25519", "@noble/secp256k1", "elliptic", "tweetnacl", "libsodium-wrappers", "pynacl", "ecdsa", "ed25519-dalek", "x25519-dalek", "curve25519-dalek", "p256", "k256", "secp256k1", "jose", "jsonwebtoken", "pyjwt", "python-jose", "cryptography"],
+  "code_identifiers_note": "Regular expressions matched per line in source files, and the name each one stands for. A match is a place to read, not a use.",
+  "code_identifiers": [
+    ["(?i)\\b(?:prime256v1|secp256r1|nistp256)\\b|[\"']P-256[\"']|\\bp256dh\\b|\\bP256\\.(?:Signing|KeyAgreement)\\b", "p-256"],
+    ["[\"']ES256[\"']", "es256"],
+    ["[\"']ES256K[\"']", "es256k"],
+    ["(?i)\\bsecp256k1\\b", "secp256k1"],
+    ["(?i)(?<![A-Za-z0-9_])ed25519(?![0-9])|\\bCurve25519\\.Signing\\b", "ed25519"],
+    ["(?i)(?<![A-Za-z0-9_])x25519(?![0-9]|mlkem|kyber)|\\bCurve25519\\.KeyAgreement\\b", "x25519"],
+    ["(?i)\\bbls12[-_]?381\\b|\\bbn254\\b|\\balt_bn128\\b", "pairing-friendly curve"],
+    ["ssh-dss|KeyPairGenerator\\.getInstance\\(\\s*\"DSA\"|\\bDSA\\.generate\\(|\\bdsa\\.generate_private_key\\b|generateKeyPairSync\\(\\s*[\"']dsa[\"']", "dsa"]
+  ]
+}

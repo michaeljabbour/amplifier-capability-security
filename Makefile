@@ -1,4 +1,4 @@
-.PHONY: help build test smoke check doctor install preview scenarios
+.PHONY: help build test smoke check doctor install preview scenarios inventory
 help:
 	@echo "make check      build the site and run every test and checker (what CI runs)"
 	@echo "make test       unit tests only"
@@ -8,6 +8,7 @@ help:
 	@echo "make doctor     report packaging validity and available tools"
 	@echo "make install    install the skill into ~/.agents/skills"
 	@echo "make scenarios  list the evaluation scenarios"
+	@echo "make inventory  list where this account uses algorithms an official notice names (read-only, offline)"
 build:
 	python3 scripts/build.py
 test:
@@ -28,3 +29,5 @@ preview: build
 	python3 -m http.server 8000 --bind 127.0.0.1 --directory _site
 scenarios:
 	python3 scripts/grade_scenarios.py --list
+inventory:
+	python3 scripts/crypto_inventory.py

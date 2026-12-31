@@ -94,6 +94,21 @@ class MethodContracts(unittest.TestCase):
         self.assertIn("**2026-12-30.**", dated)
         self.assertIn("named in an authoritative notice", self.skill)
 
+    def test_inventory_rules_learned_from_running_on_a_real_machine(self):
+        evidence = self.section("## Evidence model", "## Safe diagnosis procedure")
+        for concept in ("stays confirmed", "describes a check, not a fix", "Present is not negotiated",
+                        "A dated entry in this reference is a lead"):
+            self.assertIn(concept, evidence)
+        inventory = self.section("### Cryptographic inventory", "### Legacy protocols")
+        for concept in ("Whose it is", "its maker's to change", "A name is not a use", "Chosen or dictated",
+                        "whether it offers the target", "A helper's list"):
+            self.assertIn(concept, inventory)
+        migration = self.section("### Post-quantum migration", "### Cryptographic inventory")
+        self.assertIn("Keeping what is already in place", migration)
+        personal = self.section("### A personal computer or phone", "### Forwarded cryptographic alarms")
+        for concept in ("registered on the person's online accounts", "without signing in"):
+            self.assertIn(concept, personal)
+
     def test_tool_server_security_is_not_gated_on_prompt_injection(self):
         agents = self.section("### AI-agent integrations", "## Verification ladder")
         for concept in ("prompt-injection exposure", "independently", "audience", "issuer",
