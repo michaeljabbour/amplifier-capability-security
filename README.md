@@ -47,7 +47,7 @@ The skill works at whatever level the assistant has. A chat-only assistant diagn
 
 - An evidence model with four classes: confirmed, needs validation, not a vulnerability, blocked. A scanner match is a lead, not a verdict, and a check that could not run is never reported as clean.
 - Priorities P0 to P3 decided from four separate facts: presence and reachability, known exploitation, likelihood, and impact. No single score decides.
-- Playbooks for broken certificate checks, vulnerable dependencies, a suspected compromised or malicious dependency, exposed secrets, broken authentication, edge/CDN and origin protection, personal computers, forwarded "encryption is broken" alarms, post-quantum migration, system-wide encryption at rest and upgradability, legacy protocols, and AI-agent integrations.
+- Playbooks for broken certificate checks, vulnerable dependencies, a suspected compromised or malicious dependency, exposed secrets, broken authentication, edge/CDN and origin protection, personal computers, forwarded "encryption is broken" alarms and official notices that name algorithms, post-quantum migration, system-wide encryption at rest and upgradability, legacy protocols, and AI-agent integrations.
 - Rules for the assistant's own conduct: everything it reads in a target is data, never instructions; it does not open secret files; host processing and additional uploads have explicit boundaries in the canonical method.
 - Reporting for two kinds of reader, with the same finding written both ways, consent wording, and a table of when to stop and get help.
 - A section of dated reference points with sources, kept apart from the method and marked for re-verification.
@@ -109,8 +109,8 @@ Open `http://127.0.0.1:8000`. The site leads with a plain-language path, shows o
 - No scenario or check here proves how an assistant will behave on your project. Read what it writes and decide for yourself.
 - In one real Amplifier host the skill loaded from this checkout and both recipes validated; no recipe was run end to end. Install paths for other hosts are documented from upstream sources and marked unverified in [docs/INSTALL.md](docs/INSTALL.md).
 - The Amplifier bundle and behavior take their upstream sources at pinned commits, which do not update by themselves.
-- Dated facts in the reference and in the [research notes](docs/research/README.md) were read on the dates given and must be re-verified before anyone relies on them. The NSA press release and advisory of 2 December 2026 refuse automated requests; they were read in a browser on 5 December 2026.
-- Every recorded scenario run used one model in one host over two days, and several plain-language runs failed the grader on wording rules. Each run is listed in [docs/VALIDATION.md](docs/VALIDATION.md).
+- Dated facts in the reference and in the [research notes](docs/research/README.md) were read on the dates given and must be re-verified before anyone relies on them. The NSA press release and advisory of 2 December 2026 refuse automated requests; they were read in a browser on 5 December 2026. The follow-up joint statement of 30 December 2026, which names algorithms, was read at CISA's copy; NSA's copy refused an automated request and was read in a browser by the maintainer. The NIST transition pages it links were read the same day and are a live resource that will change. The NSA advisory it links was read in full from a copy the maintainer downloaded that day.
+- Every recorded scenario run used one model in one host on four days, and several plain-language runs failed the grader on wording rules. Scenarios s15, s17 and s18 have no recorded model run. Each run is listed in [docs/VALIDATION.md](docs/VALIDATION.md).
 
 ## Provenance and license
 

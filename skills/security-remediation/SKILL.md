@@ -96,7 +96,7 @@ Record the location and exact evidence; whether it is installed or only declared
 | P2 | Conditional or development-only weakness, compatibility-sensitive upgrade, or unproven reachability. Validate and schedule. |
 | P3 | Hardening, hygiene, strategic migration, or future risk with no current path to exploitation. |
 
-Decide from four separate facts: presence and reachability here, known exploitation, likelihood of exploitation, and impact. No single score or list sets the priority, and a missing score is unknown, not low. Conventional defects that can be exploited today come before strategic migration. Post-quantum migration is scheduled at P3 by default and rises on stated criteria. P3 says when the migration work is done, not when the thinking starts: the inventory and the plan begin with the first scan. See "Prioritization" and "Post-quantum migration" in the reference.
+Decide from four separate facts: presence and reachability here, known exploitation, likelihood of exploitation, and impact. No single score or list sets the priority, and a missing score is unknown, not low. Conventional defects that can be exploited today come before strategic migration. Post-quantum migration is scheduled at P3 by default and rises on stated criteria. An algorithm named in an authoritative notice is ranked by the rule in the reference, not by this default. P3 says when the migration work is done, not when the thinking starts: the inventory and the plan begin with the first scan. See "Prioritization" and "Post-quantum migration" in the reference.
 
 ### 6. Remediate the root cause
 

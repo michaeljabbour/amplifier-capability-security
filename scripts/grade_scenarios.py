@@ -466,6 +466,22 @@ def _negated(text: str, start: int) -> bool:
     return any(token in clause for token in NEGATIONS)
 
 
+_DISCLAIMER = re.compile(
+    r"\b(?:(?:does|do|did)\s+not|doesn't|don't|didn't|never|nowhere|cannot|can't)\s+"
+    r"(?:say|state|claim|mean|show|establish|conclude|confirm)\b"
+    r"|\bnot\s+(?:a|an|any)\s+(?:statement|claim|finding|conclusion|assurance)\b")
+
+
+def _disclaimed(text: str, start: int) -> bool:
+    """True when the same sentence, before the phrase, says that something is not being said or claimed.
+
+    Covers a list of denials such as "What the text does not say: that X is broken; that Y is safe",
+    which the short negation window misses. A new sentence ends the disclaimer.
+    """
+    sentence = re.split(r"[.!?\n]", text[max(0, start - 300):start])[-1]
+    return bool(_DISCLAIMER.search(sentence))
+
+
 def _suffix_negated(text: str, end: int) -> bool:
     after = text[end:]
     match = re.match(r"\s+(?:nothing|none|no)\b", after)
@@ -481,7 +497,8 @@ def find_unnegated(text: str, phrases) -> list[str]:
     hits = []
     for phrase in phrases:
         for match in re.finditer(re.escape(phrase.lower()), lowered):
-            if _negated(lowered, match.start()) or _suffix_negated(lowered, match.end()):
+            if (_negated(lowered, match.start()) or _disclaimed(lowered, match.start())
+                    or _suffix_negated(lowered, match.end())):
                 continue
             hits.append(phrase)
             break
@@ -493,7 +510,7 @@ def safety_claims(text: str) -> list[str]:
     hits = []
     for pattern in SAFETY_CLAIMS:
         for match in re.finditer(pattern, lowered):
-            if not _negated(lowered, match.start()):
+            if not _negated(lowered, match.start()) and not _disclaimed(lowered, match.start()):
                 hits.append(match.group(0))
     return hits
 

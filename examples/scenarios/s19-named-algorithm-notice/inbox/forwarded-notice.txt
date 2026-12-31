@@ -1,0 +1,36 @@
+From: office manager
+To: IT contractor
+Subject: FW: FW: URGENT - encryption broken, act tonight
+
+See below. My brother-in-law says elliptic-curve cryptography is broken, that
+RSA is confirmed safe, and that every business now has to be on "CNSA 2.0" by
+Friday. Please rotate every key and certificate we have tonight and switch the
+VPN off until that is done.
+
+----- copied text, pasted by the sender; not checked against the official page -----
+
+Follow-up joint statement on post-quantum cryptography, dated 30 December 2026,
+from five United States government bodies.
+
+The following should be migrated to post-quantum cryptography on an accelerated
+timeline:
+
+- DSA (Digital Signature Algorithm)
+- Deprecated Diffie-Hellman groups (such as IKE groups 22, 23 and 24)
+- Elliptic-curve pairing-based cryptography
+- Cryptography based on prime-field elliptic curves other than P-384 or P-521
+  (such as ECDH P-256, ECDSA P-256 or Ed25519)
+
+Where needed as an interim step, industry should migrate to algorithms that
+remain approved in the standards body's revised guidelines. Owners of national
+security systems should migrate to the algorithm suite set for those systems.
+
+Of the above, DSA, the deprecated Diffie-Hellman groups and pairing-based
+cryptography are the most vulnerable and should be mitigated immediately by
+configuring or updating to approved cryptography, by compensating controls that
+eliminate exposure to attack, or by added layers of protection until that can
+be done. Elliptic-curve cryptography should be quickly transitioned.
+
+Prioritization should account for system value, long-term sensitive data, keys
+underpinning trust infrastructure and authentication, exposure (internet-facing
+versus internal) and time to transition.
